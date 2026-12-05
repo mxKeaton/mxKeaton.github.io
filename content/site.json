@@ -135,7 +135,7 @@
   ],
 
   "background": {
-    "label": { "en": "CV", "de": "Lebenslauf" },
+    "label": { "en": "Curriculum Vitae", "de": "Lebenslauf" },
     "entries": [
       {
         "period": "2026",
@@ -169,7 +169,7 @@
       }
     ],
     "tools": {
-      "label": { "en": "Tools I use in my workflows", "de": "Tools, mit denen ich arbeite" },
+      "label": { "en": "Tools", "de": "Tools" },
       "items": ["Blender", "Substance Painter", "ZBrush", "Unreal Engine 5", "Unity", "Godot", "Amplify Shader Editor", "Affinity Suite", "Photoshop", "Miro", "Discord", "Jira"]
     }
   },
