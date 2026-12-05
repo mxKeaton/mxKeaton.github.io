@@ -22,122 +22,119 @@
     },
     "links": [
       { "label": "ArtStation", "url": "https://www.artstation.com/xkeaton" },
+      { "label": "itch.io", "url": "https://xkeaton.itch.io/" },
       { "label": "YouTube", "url": "https://www.youtube.com/@DenisMelcher" },
       { "label": "LinkedIn", "url": "https://www.linkedin.com/in/denis-melcher" },
       { "label": { "en": "Email", "de": "E-Mail" }, "url": "mailto:denismelcherrr@gmail.com" }
     ]
   },
 
-  "work": {
-    "heading": { "en": "Selected work", "de": "Ausgewählte Arbeiten" },
-    "hint": {
-      "en": "Showreels play on this page. Project documentation opens over the page and can be scrolled.",
-      "de": "Showreels laufen direkt auf dieser Seite. Die Projektdokumentationen öffnen sich über der Seite und lassen sich durchscrollen."
+  "projects": [
+    {
+      "id": "belong",
+      "title": "Belong",
+      "subtitle": "Spores and Stingers",
+      "meta": [
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Vision keeper, production manager, environment art, VFX", "de": "Vision Keeper, Production Manager, Environment Art, VFX" } },
+        { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "6th semester team project", "de": "Teamprojekt im 6. Semester" } },
+        { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine 5", "de": "Unreal Engine 5" } },
+        { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2023", "de": "2023" } }
+      ],
+      "summary": {
+        "en": "A queen bee crashes on a fungal alien planet and has to survive it with her swarm. I led the team, designed the gameplay, and built the planet itself: three biomes sharing one terrain material, landscape layers feeding Runtime Virtual Textures, a modular fungi kit assembled by a Blueprint construction script, and my grass system from Dryad rebuilt to read each biome and change its own wind, blade length and colour.",
+        "de": "Eine Bienenkönigin stürzt auf einem von Pilzen überwucherten Alien-Planeten ab und muss mit ihrem Schwarm überleben. Ich habe das Team geleitet, das Gameplay entworfen und den Planeten selbst gebaut: drei Biome mit einem gemeinsamen Terrain-Material, Landscape-Layer, die Runtime Virtual Textures speisen, ein modulares Pilz-Kit aus einem Blueprint-Construction-Script und mein Gras-System aus Dryad, neu gebaut, um jedes Biom zu lesen und Wind, Halmlänge und Farbe selbst anzupassen."
+      },
+      "videos": [
+        { "src": "assets/video/belong-showreel.mp4", "poster": "assets/posters/belong.jpg", "title": { "en": "Showreel", "de": "Showreel" }, "duration": "4:52" },
+        { "src": "assets/video/belong-gameplay.mp4", "poster": "assets/posters/belong-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "11:58" },
+        { "src": "assets/video/belong-trailer.mp4", "poster": "assets/posters/belong-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:30" }
+      ],
+      "doc": { "file": "assets/docs/belong.pdf", "pages": 15 },
+      "game": { "url": "https://xkeaton.itch.io/belong", "label": { "en": "Play on itch.io", "de": "Auf itch.io spielen" } }
     },
-    "projects": [
-      {
-        "id": "belong",
-        "title": "Belong",
-        "subtitle": "Spores and Stingers",
-        "meta": [
-          { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Vision keeper, production manager, environment art, VFX", "de": "Vision Keeper, Production Manager, Environment Art, VFX" } },
-          { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "6th semester team project", "de": "Teamprojekt im 6. Semester" } },
-          { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine", "de": "Unreal Engine" } },
-          { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2023", "de": "2023" } }
-        ],
-        "summary": {
-          "en": "A queen bee crashes on a fungal alien planet and has to survive it with her swarm. I led the team, designed the gameplay, and built the planet itself: three biomes sharing one terrain material, landscape layers feeding Runtime Virtual Textures, a modular fungi kit assembled by a Blueprint construction script, and my grass system from Dryad rebuilt to read each biome and change its own wind, blade length and colour.",
-          "de": "Eine Bienenkönigin stürzt auf einem von Pilzen überwucherten Alien-Planeten ab und muss mit ihrem Schwarm überleben. Ich habe das Team geleitet, das Gameplay entworfen und den Planeten selbst gebaut: drei Biome mit einem gemeinsamen Terrain-Material, Landscape-Layer, die Runtime Virtual Textures speisen, ein modulares Pilz-Kit aus einem Blueprint-Construction-Script und mein Gras-System aus Dryad, neu gebaut, um jedes Biom zu lesen und Wind, Halmlänge und Farbe selbst anzupassen."
-        },
-        "videos": [
-          { "youtube": "9Ijx5dhtak4", "poster": "assets/posters/belong.jpg", "title": { "en": "Showreel", "de": "Showreel" }, "duration": "4:53" },
-          { "youtube": "NqING2Bdr-g", "poster": "assets/posters/belong-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:30" }
-        ],
-        "doc": { "file": "assets/docs/belong.pdf", "pages": 15 }
+    {
+      "id": "dryad",
+      "title": "Dryad",
+      "subtitle": "Let it Grow",
+      "meta": [
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Technical art, environment art", "de": "Technical Art, Environment Art" } },
+        { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Contribution to a master's project", "de": "Beitrag zu einem Masterprojekt" } },
+        { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine 5", "de": "Unreal Engine 5" } },
+        { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2023", "de": "2023" } }
+      ],
+      "summary": {
+        "en": "A grass, terrain and transformation system that turns a corrupted brown valley green again, built from scratch for someone else's master's project: blade meshes with hand-made LODs and wind-driven billboards, mask maps baked into single channels, per-blade ground alignment through World Position Offset against a Runtime Virtual Texture of the terrain height, and a radial transition driven by layered 3D Perlin noise.",
+        "de": "Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht — von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise."
       },
-      {
-        "id": "dryad",
-        "title": "Dryad",
-        "subtitle": "Let it Grow",
-        "meta": [
-          { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Technical art, environment art", "de": "Technical Art, Environment Art" } },
-          { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Contribution to a master's project", "de": "Beitrag zu einem Masterprojekt" } },
-          { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine", "de": "Unreal Engine" } },
-          { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2023", "de": "2023" } }
-        ],
-        "summary": {
-          "en": "A grass, terrain and transformation system that turns a corrupted brown valley green again, built from scratch for someone else's master's project: blade meshes with hand-made LODs and wind-driven billboards, mask maps baked into single channels, per-blade ground alignment through World Position Offset against a Runtime Virtual Texture of the terrain height, and a radial transition driven by layered 3D Perlin noise.",
-          "de": "Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht — von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise."
-        },
-        "videos": [
-          { "youtube": "WZ_ZMjkDPZ4", "poster": "assets/posters/dryad.jpg", "title": { "en": "Grass system showreel", "de": "Gras-System-Showreel" }, "duration": "0:52" },
-          { "youtube": "F6dwLKycPLU", "poster": "assets/posters/dryad-technical.jpg", "title": { "en": "Technical breakdown", "de": "Technischer Breakdown" }, "duration": "0:47" }
-        ],
-        "doc": { "file": "assets/docs/dryad.pdf", "pages": 9 }
+      "videos": [
+        { "src": "assets/video/dryad-showreel.mp4", "poster": "assets/posters/dryad.jpg", "title": { "en": "Grass system", "de": "Gras-System" }, "duration": "0:52" },
+        { "src": "assets/video/dryad-technical.mp4", "poster": "assets/posters/dryad-technical.jpg", "title": { "en": "Technical breakdown", "de": "Technischer Breakdown" }, "duration": "0:46" }
+      ],
+      "doc": { "file": "assets/docs/dryad.pdf", "pages": 9 }
+    },
+    {
+      "id": "dynamism",
+      "title": "Dynamism in Practice",
+      "subtitle": "Immerse Yourself in Synesthesia",
+      "meta": [
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Everything: concept, design, code, art, audio integration", "de": "Alles: Konzept, Design, Code, Art, Audio-Integration" } },
+        { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Bachelor's thesis, solo", "de": "Bachelorarbeit, allein" } },
+        { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine 5", "de": "Unreal Engine 5" } },
+        { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2024", "de": "2024" } }
+      ],
+      "summary": {
+        "en": "My bachelor's thesis: an analysis of synesthesia and dynamism, and a game that applies both in every second of play. An endless three-lane runner where hazards, level elements, UI, VFX and controller feedback all move on the beat through Unreal's Quartz audio system, with every synesthetic layer switchable so the effect can be compared against the bare canvas.",
+        "de": "Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen — jede synästhetische Ebene einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen."
       },
-      {
-        "id": "dynamism",
-        "title": "Dynamism in Practice",
-        "subtitle": "Immerse Yourself in Synesthesia",
-        "meta": [
-          { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Everything: concept, design, code, art, audio integration", "de": "Alles: Konzept, Design, Code, Art, Audio-Integration" } },
-          { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Bachelor's thesis, solo", "de": "Bachelorarbeit, allein" } },
-          { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine 5", "de": "Unreal Engine 5" } },
-          { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2024", "de": "2024" } }
-        ],
-        "summary": {
-          "en": "My bachelor's thesis: an analysis of synesthesia and dynamism, and a game that applies both in every second of play. An endless three-lane runner where hazards, level elements, UI, VFX and controller feedback all move on the beat through Unreal's Quartz audio system, with every synesthetic layer switchable so the effect can be compared against the bare canvas.",
-          "de": "Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen — jede synästhetische Ebene einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen."
-        },
-        "videos": [
-          { "youtube": "BpQghww_IAE", "poster": "assets/posters/dynamism.jpg", "title": { "en": "Gameplay showcase", "de": "Gameplay-Showcase" }, "duration": "1:51" }
-        ],
-        "doc": { "file": "assets/docs/dynamism.pdf", "pages": 13 }
+      "videos": [
+        { "src": "assets/video/dynamism-gameplay.mp4", "poster": "assets/posters/dynamism.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "1:50" }
+      ],
+      "doc": { "file": "assets/docs/dynamism.pdf", "pages": 13 }
+    },
+    {
+      "id": "noxdrift",
+      "title": "Noxdrift",
+      "subtitle": "Momentum and Magnetism",
+      "meta": [
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Vision keeper, production manager, game design, technical and environment art", "de": "Vision Keeper, Production Manager, Game Design, Technical und Environment Art" } },
+        { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "4th semester team project, shown at German Dev Days", "de": "Teamprojekt im 4. Semester, gezeigt auf den German Dev Days" } },
+        { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine 5", "de": "Unreal Engine 5" } },
+        { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2022", "de": "2022" } }
+      ],
+      "summary": {
+        "en": "A parkour game inside a pill-shaped generation ship, split between the rich on top and the poor at the bottom. I pitched it, led the team, and designed the magnet mechanic that makes it work: matching an obstacle's polarity repels you, mismatching sticks you to it, and momentum carries between the two. I also built most of the environment assets and the modular magnetic obstacles.",
+        "de": "Ein Parkourspiel in einem pillenförmigen Generationenschiff, getrennt in Reiche oben und Arme unten. Ich habe es gepitcht, das Team geleitet und die Magnetmechanik entworfen, die es trägt: gleiche Polarität stößt ab, ungleiche haftet an, und der Schwung trägt zwischen beidem weiter. Die meisten Environment-Assets und die modularen magnetischen Hindernisse stammen ebenfalls von mir."
       },
-      {
-        "id": "noxdrift",
-        "title": "Noxdrift",
-        "subtitle": "Momentum and Magnetism",
-        "meta": [
-          { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Vision keeper, production manager, game design, technical and environment art", "de": "Vision Keeper, Production Manager, Game Design, Technical und Environment Art" } },
-          { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "4th semester team project, shown at German Dev Days", "de": "Teamprojekt im 4. Semester, gezeigt auf den German Dev Days" } },
-          { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unreal Engine", "de": "Unreal Engine" } },
-          { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2022", "de": "2022" } }
-        ],
-        "summary": {
-          "en": "A parkour game inside a pill-shaped generation ship, split between the rich on top and the poor at the bottom. I pitched it, led the team, and designed the magnet mechanic that makes it work: matching an obstacle's polarity repels you, mismatching sticks you to it, and momentum carries between the two. I also built most of the environment assets and the modular magnetic obstacles.",
-          "de": "Ein Parkourspiel in einem pillenförmigen Generationenschiff, getrennt in Reiche oben und Arme unten. Ich habe es gepitcht, das Team geleitet und die Magnetmechanik entworfen, die es trägt: gleiche Polarität stößt ab, ungleiche haftet an, und der Schwung trägt zwischen beidem weiter. Die meisten Environment-Assets und die modularen magnetischen Hindernisse stammen ebenfalls von mir."
-        },
-        "videos": [
-          { "youtube": "cy6Xe4qQe4s", "poster": "assets/posters/noxdrift.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:12" }
-        ],
-        "doc": { "file": "assets/docs/noxdrift.pdf", "pages": 12 }
+      "videos": [
+        { "src": "assets/video/noxdrift-gameplay.mp4", "poster": "assets/posters/noxdrift-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "2:30" },
+        { "src": "assets/video/noxdrift-trailer.mp4", "poster": "assets/posters/noxdrift-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:12" }
+      ],
+      "doc": { "file": "assets/docs/noxdrift.pdf", "pages": 12 },
+      "game": { "url": "https://xkeaton.itch.io/noxdrift", "label": { "en": "Play on itch.io", "de": "Auf itch.io spielen" } }
+    },
+    {
+      "id": "paws-and-leaves",
+      "title": "Paws and Leaves",
+      "subtitle": "Living Woods",
+      "meta": [
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Environment art, vegetation, shaders, character animation", "de": "Environment Art, Vegetation, Shader, Character-Animation" } },
+        { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Compulsory internship and part-time role at grownarts", "de": "Pflichtpraktikum und Teilzeitstelle bei grownarts" } },
+        { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unity", "de": "Unity" } },
+        { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2022–2023", "de": "2022–2023" } }
+      ],
+      "summary": {
+        "en": "A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas. In my part-time role I also modelled, textured, rigged and animated the animals of the forest — the fox the story is built around, and the smaller wildlife around it.",
+        "de": "Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit — dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas. In meiner Teilzeitstelle habe ich außerdem die Tiere des Waldes modelliert, texturiert, geriggt und animiert — den Fuchs, um den die Geschichte gebaut ist, und die kleineren Tiere darum herum."
       },
-      {
-        "id": "paws-and-leaves",
-        "title": "Paws and Leaves",
-        "subtitle": "Living Woods",
-        "meta": [
-          { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Environment art, vegetation, shaders, generalist support", "de": "Environment Art, Vegetation, Shader, Generalist" } },
-          { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Compulsory internship and part-time role at grownarts", "de": "Pflichtpraktikum und Teilzeitstelle bei grownarts" } },
-          { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unity", "de": "Unity" } },
-          { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2022–2023", "de": "2022–2023" } }
-        ],
-        "summary": {
-          "en": "A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas.",
-          "de": "Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit — dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas."
-        },
-        "videos": [
-          { "youtube": "d0Dh2Avc1sY", "poster": "assets/posters/paws-and-leaves.jpg", "title": { "en": "Seasonal environment", "de": "Jahreszeiten-Umgebung" }, "duration": "1:22" },
-          { "youtube": "9jmgAJ14kKc", "poster": "assets/posters/paws-and-leaves-animals.jpg", "title": { "en": "Animals", "de": "Tiere" }, "duration": "2:45" }
-        ],
-        "doc": { "file": "assets/docs/paws-and-leaves.pdf", "pages": 10 }
-      }
-    ]
-  },
+      "videos": [
+        { "src": "assets/video/paws-seasons.mp4", "poster": "assets/posters/paws-and-leaves.jpg", "title": { "en": "Seasons", "de": "Jahreszeiten" }, "duration": "1:21" },
+        { "src": "assets/video/paws-animals.mp4", "poster": "assets/posters/paws-and-leaves-animals.jpg", "title": { "en": "Animals", "de": "Tiere" }, "duration": "2:44" }
+      ],
+      "doc": { "file": "assets/docs/paws-and-leaves.pdf", "pages": 10 }
+    }
+  ],
 
   "background": {
-    "heading": { "en": "Background", "de": "Werdegang" },
     "entries": [
       {
         "period": "2026",
@@ -166,15 +163,35 @@
       }
     ],
     "tools": {
-      "heading": { "en": "Tools", "de": "Werkzeuge" },
-      "items": ["Blender", "Substance Painter", "ZBrush", "Unreal Engine", "Unity", "Amplify Shader Editor", "Affinity Suite", "Photoshop", "Jira"]
+      "label": { "en": "Tools", "de": "Werkzeuge" },
+      "items": ["Blender", "Substance Painter", "ZBrush", "Unreal Engine 5", "Unity", "Amplify Shader Editor", "Affinity Suite", "Photoshop", "Jira"]
     }
   },
 
-  "footer": {
-    "note": {
-      "en": "Built by hand as a static page. No trackers, no cookies, no analytics.",
-      "de": "Von Hand als statische Seite gebaut. Keine Tracker, keine Cookies, keine Analytics."
+  "otherGames": [
+    {
+      "title": "Waldeinsamkeit",
+      "url": "https://bee-and-frog.itch.io/waldeinsamkeit",
+      "description": {
+        "en": "A narrative 2.5D game about Cat and Dog, growing up and the expectations of others. Made with Bee & Frog as a third-semester project at h_da.",
+        "de": "Ein narratives 2.5D-Spiel über Cat und Dog, das Erwachsenwerden und die Erwartungen anderer. Mit Bee & Frog entstanden als Projekt im 3. Semester an der h_da."
+      },
+      "shots": [
+        { "src": "assets/itch/waldeinsamkeit-1.jpg", "alt": { "en": "Waldeinsamkeit gameplay", "de": "Waldeinsamkeit Gameplay" } },
+        { "src": "assets/itch/waldeinsamkeit-2.jpg", "alt": { "en": "Waldeinsamkeit scene", "de": "Waldeinsamkeit Szene" } }
+      ]
+    },
+    {
+      "title": "Just One Minute, Mom!",
+      "url": "https://xkeaton.itch.io/just-one-minute-mom",
+      "description": {
+        "en": "A short boss fight against a computer virus with roguelike elements, set in a teenager's bedroom in 2007. Team project at h_da.",
+        "de": "Ein kurzer Bosskampf gegen einen Computervirus mit Roguelike-Elementen, im Kinderzimmer eines Teenagers im Jahr 2007. Teamprojekt an der h_da."
+      },
+      "shots": [
+        { "src": "assets/itch/jomm-1.jpg", "alt": { "en": "Just One Minute, Mom! gameplay", "de": "Just One Minute, Mom! Gameplay" } },
+        { "src": "assets/itch/jomm-2.jpg", "alt": { "en": "Just One Minute, Mom! boss fight", "de": "Just One Minute, Mom! Bosskampf" } }
+      ]
     }
-  }
+  ]
 }

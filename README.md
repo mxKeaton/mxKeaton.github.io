@@ -1,8 +1,8 @@
 # Portfolio — Denis Melcher
 
 A static portfolio page for 3D environment art. One HTML page, one stylesheet, one small
-script, five project documentations and five showreels. No framework, no build dependencies,
-no trackers, no cookies, no analytics.
+script, five project documentations, ten videos and two itch.io game previews. No framework,
+no build dependencies, no trackers, no cookies, no analytics, no third-party requests.
 
 Live: https://mxkeaton.github.io/
 
@@ -14,11 +14,13 @@ impressum.html        generated — legal notice (§ 5 DDG)
 datenschutz.html      generated — privacy note
 content/site.json     all text, both languages, all project data
 scripts/build.mjs     builds the three HTML files from site.json
-scripts/media.sh      compresses PDFs and extracts video posters from the masters
+scripts/media.sh      rebuilds assets/ from the full-size masters
 assets/site.css       the whole design
-assets/site.js        language toggle, inline video players, documentation overlay
+assets/site.js        language toggle, video tabs, documentation overlay
+assets/video/*.mp4    the reels, self-hosted (342 MB total)
 assets/docs/*.pdf     compressed project documentation (2–4 MB each)
-assets/posters/*.jpg  1440 px stills used as video covers
+assets/posters/*.jpg  1440 px stills used as video posters
+assets/itch/*.jpg     gameplay stills for the two other itch.io games
 assets/fonts/*.woff2  Newsreader and Public Sans, self-hosted
 ```
 
@@ -38,17 +40,18 @@ page works without JavaScript and toggles instantly.
 
 ### Adding a project
 
-1. Drop the compressed PDF into `assets/docs/` and a 1440 px still into `assets/posters/`.
-2. Add an entry to `work.projects` in `content/site.json`. Copy an existing entry; `id`
-   becomes the URL anchor, `videos[0]` is the one that shows first. More than one video in
-   the array produces the small switcher under the player.
+1. Put the video in `assets/video/`, the compressed PDF in `assets/docs/` and a 1440 px
+   still in `assets/posters/`.
+2. Add an entry to `projects` in `content/site.json`. Copy an existing one. `videos[0]` is
+   the tab that is selected first; each extra video becomes another tab above the player.
+   `game` is optional and adds a link to the itch.io page.
 3. `node scripts/build.mjs`.
 
 ### Colour coding
 
-Everything is black and white. Each project owns exactly one accent colour, used only for
-its play button and its active video tab. To colour code, change the five values at the top
-of `assets/site.css`:
+Everything is black and white. Each project owns exactly one accent colour, used for its
+active video tab and nothing else. To colour code, change the five values at the top of
+`assets/site.css`:
 
 ```css
 --c-belong:   #000000;
@@ -58,23 +61,28 @@ of `assets/site.css`:
 --c-paws:     #000000;
 ```
 
-Nothing else needs to change; the poster images and the page chrome stay monochrome.
+Nothing else needs to change; posters and page chrome stay monochrome.
 
 ## Media
 
-`scripts/media.sh` regenerates `assets/docs` and `assets/posters` from the full-size masters.
-It needs `ffmpeg` and `ghostscript`, and expects the masters next to this repository:
+`scripts/media.sh` rebuilds `assets/` from the full-size masters. It needs `ffmpeg`,
+`ghostscript`, `yt-dlp` and `curl`, and expects the masters next to this repository:
 
 ```bash
-scripts/media.sh ../            # PDFs and videos are in the parent folder
+scripts/media.sh ../
 ```
 
-PDFs are recompressed to roughly a tenth of their size at 170 dpi, which stays sharp at
-100 % on screen. Posters are single frames picked from each reel; the two reels that only
-exist on YouTube use YouTube's own thumbnail.
+- **PDFs** are recompressed to roughly a tenth of their size at 170 dpi, still sharp at
+  100 % on screen.
+- **Videos** are H.264 with a bitrate cap, so every file stays under GitHub's 100 MB limit
+  and starts playing after the first few hundred kilobytes. `belong-gameplay.mp4` is the one
+  real compromise: twelve minutes of gameplay only fit at 720p and 900 kbit/s.
+- **Two trailers** only exist on YouTube; the script pulls them from the channel with
+  `yt-dlp`. Three posters are the title cards from YouTube, seven are frames from the reels.
+- **itch.io stills** are pulled from the two store pages.
 
-Videos are not hosted here. They are embedded from YouTube with `youtube-nocookie.com` and
-only loaded after a click, so the page makes no third-party request on its own.
+Videos are served from this repository, not embedded from anywhere. Nothing on the page
+contacts a third party — not even a font CDN.
 
 ## Local preview
 
@@ -83,18 +91,18 @@ python3 -m http.server 8788
 # http://127.0.0.1:8788/
 ```
 
-`?lang=de` or `?lang=en` forces a language; otherwise the last choice is remembered, and the
+`?lang=de` or `?lang=en` forces a language; otherwise the last choice is remembered and the
 browser language decides on a first visit.
 
 ## Deploying
 
-Pushed to `main` on GitHub Pages, because the repository is named `mxKeaton.github.io` the
-site is served from the domain root. Any static host works as well — all paths are relative.
+Pushed to `main` on GitHub Pages. Because the repository is named `mxKeaton.github.io`, the
+site is served from the domain root. Any static host works — all paths are relative.
 
 ## Notes
 
-- The documentation overlay uses `<dialog>` and an `<iframe>` around the browser's own PDF
-  viewer. On iOS Safari that viewer does not scroll inside a frame; the `Download PDF` button
-  in the overlay header is the fallback, on every platform.
-- `impressum.html` and `datenschutz.html` contain the details required for a public site in
-  Germany. Keep them in sync with the hosting provider if that ever changes.
+- The documentation button opens a page-sized panel (not full screen) with the browser's own
+  PDF viewer inside it, scrollable and closable with `Esc`, the Close button or a click on
+  the backdrop. On iOS Safari that viewer does not scroll inside a frame; the `Download PDF`
+  link in the panel header is the fallback on every platform.
+- `impressum.html` needs a street and house number to be complete under §5 DDG.

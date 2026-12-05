@@ -32,266 +32,286 @@
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <p class="name">Denis Melcher</p>
+<main class="wrap">
+  <div class="lang-row">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
       <button type="button" data-set-lang="de" aria-pressed="false" lang="de">DE</button>
     </div>
   </div>
-</header>
 
-<main class="wrap">
-  <section class="intro">
-    <h1 class="role"><span data-en>3D Environment Artist</span><span data-de>3D-Environment-Artist</span></h1>
+  <header class="intro">
+    <h1>Denis Melcher</h1>
+    <p class="role"><span data-en>3D Environment Artist</span><span data-de>3D-Environment-Artist</span></p>
     <p class="statement"><span data-en>I build game environments from the ground up — grass, terrain, foliage, and the shader systems that hold them together. Most of my university projects were spent in creative leadership as vision keeper and production manager, and what I care about most is the moment a place starts to feel alive and readable at the same time.</span><span data-de>Ich baue Spielumgebungen von Grund auf — Gras, Terrain, Vegetation und die Shadersysteme, die das Ganze zusammenhalten. In den meisten meiner Universitätsprojekte war ich in kreativer Leitung als Vision Keeper und Production Manager tätig, und am wichtigsten ist mir der Moment, in dem ein Ort beginnt, gleichzeitig lebendig und lesbar zu wirken.</span></p>
     <p class="status"><span data-en>Open to Werkstudent roles in environment art and technical art.</span><span data-de>Offen für Werkstudentenstellen in Environment Art und Technical Art.</span></p>
-    <nav class="links" aria-label="Contact and profiles">
-          <a href="https://www.artstation.com/xkeaton" rel="me noopener">ArtStation</a>
-          <a href="https://www.youtube.com/@DenisMelcher" rel="me noopener">YouTube</a>
-          <a href="https://www.linkedin.com/in/denis-melcher" rel="me noopener">LinkedIn</a>
-          <a href="mailto:denismelcherrr@gmail.com"><span data-en>Email</span><span data-de>E-Mail</span></a>
+    <nav class="links" aria-label="Profiles and contact">
+        <a href="https://www.artstation.com/xkeaton" target="_blank" rel="noopener noreferrer" rel="me noopener noreferrer">ArtStation</a>
+        <a href="https://xkeaton.itch.io/" target="_blank" rel="noopener noreferrer" rel="me noopener noreferrer">itch.io</a>
+        <a href="https://www.youtube.com/@DenisMelcher" target="_blank" rel="noopener noreferrer" rel="me noopener noreferrer">YouTube</a>
+        <a href="https://www.linkedin.com/in/denis-melcher" target="_blank" rel="noopener noreferrer" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="mailto:denismelcherrr@gmail.com" target="_blank" rel="noopener noreferrer"><span data-en>Email</span><span data-de>E-Mail</span></a>
     </nav>
+  </header>
+
+  <section class="projects" id="work">
+      <article class="project" id="belong">
+        <h2 class="project-title">Belong</h2>
+        <p class="subtitle">Spores and Stingers</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="Belong videos">
+          <button type="button" role="tab" id="tab-belong-0" aria-selected="true" aria-controls="reel-belong"
+              data-src="assets/video/belong-showreel.mp4" data-poster="assets/posters/belong.jpg" data-label="Belong — Showreel"><span data-en>Showreel</span><span data-de>Showreel</span><span class="dur">4:52</span></button>
+          <button type="button" role="tab" id="tab-belong-1" aria-selected="false" aria-controls="reel-belong"
+              data-src="assets/video/belong-gameplay.mp4" data-poster="assets/posters/belong-gameplay.jpg" data-label="Belong — Gameplay"><span data-en>Gameplay</span><span data-de>Gameplay</span><span class="dur">11:58</span></button>
+          <button type="button" role="tab" id="tab-belong-2" aria-selected="false" aria-controls="reel-belong"
+              data-src="assets/video/belong-trailer.mp4" data-poster="assets/posters/belong-trailer.jpg" data-label="Belong — Trailer"><span data-en>Trailer</span><span data-de>Trailer</span><span class="dur">1:30</span></button>
+          </div>
+          <video id="reel-belong" class="reel-video" controls preload="metadata" playsinline
+                 poster="assets/posters/belong.jpg"
+                 aria-label="Belong — Showreel">
+            <source src="assets/video/belong-showreel.mp4" type="video/mp4">
+            <a href="assets/video/belong-showreel.mp4" target="_blank" rel="noopener noreferrer">Showreel</a>
+          </video>
+        </div>
+
+        <dl class="meta">
+          <div><dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Vision keeper, production manager, environment art, VFX</span><span data-de>Vision Keeper, Production Manager, Environment Art, VFX</span></dd></div>
+          <div><dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>6th semester team project</span><span data-de>Teamprojekt im 6. Semester</span></dd></div>
+          <div><dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine 5</span><span data-de>Unreal Engine 5</span></dd></div>
+          <div><dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2023</span><span data-de>2023</span></dd></div>
+        </dl>
+
+        <p class="summary"><span data-en>A queen bee crashes on a fungal alien planet and has to survive it with her swarm. I led the team, designed the gameplay, and built the planet itself: three biomes sharing one terrain material, landscape layers feeding Runtime Virtual Textures, a modular fungi kit assembled by a Blueprint construction script, and my grass system from Dryad rebuilt to read each biome and change its own wind, blade length and colour.</span><span data-de>Eine Bienenkönigin stürzt auf einem von Pilzen überwucherten Alien-Planeten ab und muss mit ihrem Schwarm überleben. Ich habe das Team geleitet, das Gameplay entworfen und den Planeten selbst gebaut: drei Biome mit einem gemeinsamen Terrain-Material, Landscape-Layer, die Runtime Virtual Textures speisen, ein modulares Pilz-Kit aus einem Blueprint-Construction-Script und mein Gras-System aus Dryad, neu gebaut, um jedes Biom zu lesen und Wind, Halmlänge und Farbe selbst anzupassen.</span></p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="assets/docs/belong.pdf" data-pages="15" data-size="3.6 MB" data-title="Belong">
+            <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">15 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 3.6 MB</span>
+          </button>
+          <a class="btn" href="https://xkeaton.itch.io/belong" target="_blank" rel="noopener noreferrer"><span data-en>Play on itch.io</span><span data-de>Auf itch.io spielen</span></a>
+        </div>
+      </article>
+      <article class="project" id="dryad">
+        <h2 class="project-title">Dryad</h2>
+        <p class="subtitle">Let it Grow</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="Dryad videos">
+          <button type="button" role="tab" id="tab-dryad-0" aria-selected="true" aria-controls="reel-dryad"
+              data-src="assets/video/dryad-showreel.mp4" data-poster="assets/posters/dryad.jpg" data-label="Dryad — Grass system"><span data-en>Grass system</span><span data-de>Gras-System</span><span class="dur">0:52</span></button>
+          <button type="button" role="tab" id="tab-dryad-1" aria-selected="false" aria-controls="reel-dryad"
+              data-src="assets/video/dryad-technical.mp4" data-poster="assets/posters/dryad-technical.jpg" data-label="Dryad — Technical breakdown"><span data-en>Technical breakdown</span><span data-de>Technischer Breakdown</span><span class="dur">0:46</span></button>
+          </div>
+          <video id="reel-dryad" class="reel-video" controls preload="metadata" playsinline
+                 poster="assets/posters/dryad.jpg"
+                 aria-label="Dryad — Grass system">
+            <source src="assets/video/dryad-showreel.mp4" type="video/mp4">
+            <a href="assets/video/dryad-showreel.mp4" target="_blank" rel="noopener noreferrer">Grass system</a>
+          </video>
+        </div>
+
+        <dl class="meta">
+          <div><dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Technical art, environment art</span><span data-de>Technical Art, Environment Art</span></dd></div>
+          <div><dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Contribution to a master's project</span><span data-de>Beitrag zu einem Masterprojekt</span></dd></div>
+          <div><dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine 5</span><span data-de>Unreal Engine 5</span></dd></div>
+          <div><dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2023</span><span data-de>2023</span></dd></div>
+        </dl>
+
+        <p class="summary"><span data-en>A grass, terrain and transformation system that turns a corrupted brown valley green again, built from scratch for someone else's master's project: blade meshes with hand-made LODs and wind-driven billboards, mask maps baked into single channels, per-blade ground alignment through World Position Offset against a Runtime Virtual Texture of the terrain height, and a radial transition driven by layered 3D Perlin noise.</span><span data-de>Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht — von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise.</span></p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="assets/docs/dryad.pdf" data-pages="9" data-size="2.4 MB" data-title="Dryad">
+            <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">9 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 2.4 MB</span>
+          </button>
+        </div>
+      </article>
+      <article class="project" id="dynamism">
+        <h2 class="project-title">Dynamism in Practice</h2>
+        <p class="subtitle">Immerse Yourself in Synesthesia</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="Dynamism in Practice videos">
+          <button type="button" role="tab" id="tab-dynamism-0" aria-selected="true" aria-controls="reel-dynamism"
+              data-src="assets/video/dynamism-gameplay.mp4" data-poster="assets/posters/dynamism.jpg" data-label="Dynamism in Practice — Gameplay"><span data-en>Gameplay</span><span data-de>Gameplay</span><span class="dur">1:50</span></button>
+          </div>
+          <video id="reel-dynamism" class="reel-video" controls preload="metadata" playsinline
+                 poster="assets/posters/dynamism.jpg"
+                 aria-label="Dynamism in Practice — Gameplay">
+            <source src="assets/video/dynamism-gameplay.mp4" type="video/mp4">
+            <a href="assets/video/dynamism-gameplay.mp4" target="_blank" rel="noopener noreferrer">Gameplay</a>
+          </video>
+        </div>
+
+        <dl class="meta">
+          <div><dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Everything: concept, design, code, art, audio integration</span><span data-de>Alles: Konzept, Design, Code, Art, Audio-Integration</span></dd></div>
+          <div><dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Bachelor's thesis, solo</span><span data-de>Bachelorarbeit, allein</span></dd></div>
+          <div><dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine 5</span><span data-de>Unreal Engine 5</span></dd></div>
+          <div><dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2024</span><span data-de>2024</span></dd></div>
+        </dl>
+
+        <p class="summary"><span data-en>My bachelor's thesis: an analysis of synesthesia and dynamism, and a game that applies both in every second of play. An endless three-lane runner where hazards, level elements, UI, VFX and controller feedback all move on the beat through Unreal's Quartz audio system, with every synesthetic layer switchable so the effect can be compared against the bare canvas.</span><span data-de>Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen — jede synästhetische Ebene einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen.</span></p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="assets/docs/dynamism.pdf" data-pages="13" data-size="2.7 MB" data-title="Dynamism in Practice">
+            <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">13 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 2.7 MB</span>
+          </button>
+        </div>
+      </article>
+      <article class="project" id="noxdrift">
+        <h2 class="project-title">Noxdrift</h2>
+        <p class="subtitle">Momentum and Magnetism</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="Noxdrift videos">
+          <button type="button" role="tab" id="tab-noxdrift-0" aria-selected="true" aria-controls="reel-noxdrift"
+              data-src="assets/video/noxdrift-gameplay.mp4" data-poster="assets/posters/noxdrift-gameplay.jpg" data-label="Noxdrift — Gameplay"><span data-en>Gameplay</span><span data-de>Gameplay</span><span class="dur">2:30</span></button>
+          <button type="button" role="tab" id="tab-noxdrift-1" aria-selected="false" aria-controls="reel-noxdrift"
+              data-src="assets/video/noxdrift-trailer.mp4" data-poster="assets/posters/noxdrift-trailer.jpg" data-label="Noxdrift — Trailer"><span data-en>Trailer</span><span data-de>Trailer</span><span class="dur">1:12</span></button>
+          </div>
+          <video id="reel-noxdrift" class="reel-video" controls preload="metadata" playsinline
+                 poster="assets/posters/noxdrift-gameplay.jpg"
+                 aria-label="Noxdrift — Gameplay">
+            <source src="assets/video/noxdrift-gameplay.mp4" type="video/mp4">
+            <a href="assets/video/noxdrift-gameplay.mp4" target="_blank" rel="noopener noreferrer">Gameplay</a>
+          </video>
+        </div>
+
+        <dl class="meta">
+          <div><dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Vision keeper, production manager, game design, technical and environment art</span><span data-de>Vision Keeper, Production Manager, Game Design, Technical und Environment Art</span></dd></div>
+          <div><dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>4th semester team project, shown at German Dev Days</span><span data-de>Teamprojekt im 4. Semester, gezeigt auf den German Dev Days</span></dd></div>
+          <div><dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine 5</span><span data-de>Unreal Engine 5</span></dd></div>
+          <div><dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2022</span><span data-de>2022</span></dd></div>
+        </dl>
+
+        <p class="summary"><span data-en>A parkour game inside a pill-shaped generation ship, split between the rich on top and the poor at the bottom. I pitched it, led the team, and designed the magnet mechanic that makes it work: matching an obstacle's polarity repels you, mismatching sticks you to it, and momentum carries between the two. I also built most of the environment assets and the modular magnetic obstacles.</span><span data-de>Ein Parkourspiel in einem pillenförmigen Generationenschiff, getrennt in Reiche oben und Arme unten. Ich habe es gepitcht, das Team geleitet und die Magnetmechanik entworfen, die es trägt: gleiche Polarität stößt ab, ungleiche haftet an, und der Schwung trägt zwischen beidem weiter. Die meisten Environment-Assets und die modularen magnetischen Hindernisse stammen ebenfalls von mir.</span></p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="assets/docs/noxdrift.pdf" data-pages="12" data-size="3.2 MB" data-title="Noxdrift">
+            <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">12 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 3.2 MB</span>
+          </button>
+          <a class="btn" href="https://xkeaton.itch.io/noxdrift" target="_blank" rel="noopener noreferrer"><span data-en>Play on itch.io</span><span data-de>Auf itch.io spielen</span></a>
+        </div>
+      </article>
+      <article class="project" id="paws-and-leaves">
+        <h2 class="project-title">Paws and Leaves</h2>
+        <p class="subtitle">Living Woods</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="Paws and Leaves videos">
+          <button type="button" role="tab" id="tab-paws-and-leaves-0" aria-selected="true" aria-controls="reel-paws-and-leaves"
+              data-src="assets/video/paws-seasons.mp4" data-poster="assets/posters/paws-and-leaves.jpg" data-label="Paws and Leaves — Seasons"><span data-en>Seasons</span><span data-de>Jahreszeiten</span><span class="dur">1:21</span></button>
+          <button type="button" role="tab" id="tab-paws-and-leaves-1" aria-selected="false" aria-controls="reel-paws-and-leaves"
+              data-src="assets/video/paws-animals.mp4" data-poster="assets/posters/paws-and-leaves-animals.jpg" data-label="Paws and Leaves — Animals"><span data-en>Animals</span><span data-de>Tiere</span><span class="dur">2:44</span></button>
+          </div>
+          <video id="reel-paws-and-leaves" class="reel-video" controls preload="metadata" playsinline
+                 poster="assets/posters/paws-and-leaves.jpg"
+                 aria-label="Paws and Leaves — Seasons">
+            <source src="assets/video/paws-seasons.mp4" type="video/mp4">
+            <a href="assets/video/paws-seasons.mp4" target="_blank" rel="noopener noreferrer">Seasons</a>
+          </video>
+        </div>
+
+        <dl class="meta">
+          <div><dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Environment art, vegetation, shaders, character animation</span><span data-de>Environment Art, Vegetation, Shader, Character-Animation</span></dd></div>
+          <div><dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Compulsory internship and part-time role at grownarts</span><span data-de>Pflichtpraktikum und Teilzeitstelle bei grownarts</span></dd></div>
+          <div><dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unity</span><span data-de>Unity</span></dd></div>
+          <div><dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2022–2023</span><span data-de>2022–2023</span></dd></div>
+        </dl>
+
+        <p class="summary"><span data-en>A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas. In my part-time role I also modelled, textured, rigged and animated the animals of the forest — the fox the story is built around, and the smaller wildlife around it.</span><span data-de>Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit — dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas. In meiner Teilzeitstelle habe ich außerdem die Tiere des Waldes modelliert, texturiert, geriggt und animiert — den Fuchs, um den die Geschichte gebaut ist, und die kleineren Tiere darum herum.</span></p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="assets/docs/paws-and-leaves.pdf" data-pages="10" data-size="1.9 MB" data-title="Paws and Leaves">
+            <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">10 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 1.9 MB</span>
+          </button>
+        </div>
+      </article>
   </section>
 
-  <section class="work" id="work">
-    <div class="section-head">
-      <h2><span data-en>Selected work</span><span data-de>Ausgewählte Arbeiten</span></h2>
-      <p class="hint"><span data-en>Showreels play on this page. Project documentation opens over the page and can be scrolled.</span><span data-de>Showreels laufen direkt auf dieser Seite. Die Projektdokumentationen öffnen sich über der Seite und lassen sich durchscrollen.</span></p>
-    </div>
-      <article class="project" id="belong" data-project="belong">
-        <div class="project-head">
-          <h3 class="project-title">Belong</h3>
-          <p class="subtitle">Spores and Stingers</p>
-        </div>
-        <figure class="project-media" data-poster="assets/posters/belong.jpg">
-          <div class="player" data-videos='[{&quot;youtube&quot;:&quot;9Ijx5dhtak4&quot;,&quot;poster&quot;:&quot;assets/posters/belong.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Showreel&quot;,&quot;de&quot;:&quot;Showreel&quot;},&quot;duration&quot;:&quot;4:53&quot;},{&quot;youtube&quot;:&quot;NqING2Bdr-g&quot;,&quot;poster&quot;:&quot;assets/posters/belong-trailer.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Trailer&quot;,&quot;de&quot;:&quot;Trailer&quot;},&quot;duration&quot;:&quot;1:30&quot;}]'>
-            <img src="assets/posters/belong.jpg" alt="" width="1440" height="810" decoding="async">
-            <button type="button" class="play" aria-label="Play Showreel — Belong">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-        <div class="switcher">
-          <button type="button" data-video="0" aria-pressed="true"><span data-en>Showreel</span><span data-de>Showreel</span><span class="duration">4:53</span></button>
-          <button type="button" data-video="1" aria-pressed="false"><span data-en>Trailer</span><span data-de>Trailer</span><span class="duration">1:30</span></button>
-        </div>
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-            <dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Vision keeper, production manager, environment art, VFX</span><span data-de>Vision Keeper, Production Manager, Environment Art, VFX</span></dd>
-            <dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>6th semester team project</span><span data-de>Teamprojekt im 6. Semester</span></dd>
-            <dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine</span><span data-de>Unreal Engine</span></dd>
-            <dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2023</span><span data-de>2023</span></dd>
-          </dl>
-          <p class="summary"><span data-en>A queen bee crashes on a fungal alien planet and has to survive it with her swarm. I led the team, designed the gameplay, and built the planet itself: three biomes sharing one terrain material, landscape layers feeding Runtime Virtual Textures, a modular fungi kit assembled by a Blueprint construction script, and my grass system from Dryad rebuilt to read each biome and change its own wind, blade length and colour.</span><span data-de>Eine Bienenkönigin stürzt auf einem von Pilzen überwucherten Alien-Planeten ab und muss mit ihrem Schwarm überleben. Ich habe das Team geleitet, das Gameplay entworfen und den Planeten selbst gebaut: drei Biome mit einem gemeinsamen Terrain-Material, Landscape-Layer, die Runtime Virtual Textures speisen, ein modulares Pilz-Kit aus einem Blueprint-Construction-Script und mein Gras-System aus Dryad, neu gebaut, um jedes Biom zu lesen und Wind, Halmlänge und Farbe selbst anzupassen.</span></p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="belong" data-file="assets/docs/belong.pdf" data-pages="15" data-size="3.6 MB" data-title="Belong">
-              <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">15 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 3.6 MB</span>
-            </button>
-          </div>
-        </div>
-      </article>
-      <article class="project" id="dryad" data-project="dryad">
-        <div class="project-head">
-          <h3 class="project-title">Dryad</h3>
-          <p class="subtitle">Let it Grow</p>
-        </div>
-        <figure class="project-media" data-poster="assets/posters/dryad.jpg">
-          <div class="player" data-videos='[{&quot;youtube&quot;:&quot;WZ_ZMjkDPZ4&quot;,&quot;poster&quot;:&quot;assets/posters/dryad.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Grass system showreel&quot;,&quot;de&quot;:&quot;Gras-System-Showreel&quot;},&quot;duration&quot;:&quot;0:52&quot;},{&quot;youtube&quot;:&quot;F6dwLKycPLU&quot;,&quot;poster&quot;:&quot;assets/posters/dryad-technical.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Technical breakdown&quot;,&quot;de&quot;:&quot;Technischer Breakdown&quot;},&quot;duration&quot;:&quot;0:47&quot;}]'>
-            <img src="assets/posters/dryad.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async">
-            <button type="button" class="play" aria-label="Play Grass system showreel — Dryad">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-        <div class="switcher">
-          <button type="button" data-video="0" aria-pressed="true"><span data-en>Grass system showreel</span><span data-de>Gras-System-Showreel</span><span class="duration">0:52</span></button>
-          <button type="button" data-video="1" aria-pressed="false"><span data-en>Technical breakdown</span><span data-de>Technischer Breakdown</span><span class="duration">0:47</span></button>
-        </div>
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-            <dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Technical art, environment art</span><span data-de>Technical Art, Environment Art</span></dd>
-            <dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Contribution to a master's project</span><span data-de>Beitrag zu einem Masterprojekt</span></dd>
-            <dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine</span><span data-de>Unreal Engine</span></dd>
-            <dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2023</span><span data-de>2023</span></dd>
-          </dl>
-          <p class="summary"><span data-en>A grass, terrain and transformation system that turns a corrupted brown valley green again, built from scratch for someone else's master's project: blade meshes with hand-made LODs and wind-driven billboards, mask maps baked into single channels, per-blade ground alignment through World Position Offset against a Runtime Virtual Texture of the terrain height, and a radial transition driven by layered 3D Perlin noise.</span><span data-de>Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht — von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise.</span></p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="dryad" data-file="assets/docs/dryad.pdf" data-pages="9" data-size="2.4 MB" data-title="Dryad">
-              <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">9 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 2.4 MB</span>
-            </button>
-          </div>
-        </div>
-      </article>
-      <article class="project" id="dynamism" data-project="dynamism">
-        <div class="project-head">
-          <h3 class="project-title">Dynamism in Practice</h3>
-          <p class="subtitle">Immerse Yourself in Synesthesia</p>
-        </div>
-        <figure class="project-media" data-poster="assets/posters/dynamism.jpg">
-          <div class="player" data-videos='[{&quot;youtube&quot;:&quot;BpQghww_IAE&quot;,&quot;poster&quot;:&quot;assets/posters/dynamism.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Gameplay showcase&quot;,&quot;de&quot;:&quot;Gameplay-Showcase&quot;},&quot;duration&quot;:&quot;1:51&quot;}]'>
-            <img src="assets/posters/dynamism.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async">
-            <button type="button" class="play" aria-label="Play Gameplay showcase — Dynamism in Practice">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-        <p class="single-video"><span data-en>Gameplay showcase</span><span data-de>Gameplay-Showcase</span><span class="duration">1:51</span></p>
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-            <dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Everything: concept, design, code, art, audio integration</span><span data-de>Alles: Konzept, Design, Code, Art, Audio-Integration</span></dd>
-            <dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Bachelor's thesis, solo</span><span data-de>Bachelorarbeit, allein</span></dd>
-            <dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine 5</span><span data-de>Unreal Engine 5</span></dd>
-            <dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2024</span><span data-de>2024</span></dd>
-          </dl>
-          <p class="summary"><span data-en>My bachelor's thesis: an analysis of synesthesia and dynamism, and a game that applies both in every second of play. An endless three-lane runner where hazards, level elements, UI, VFX and controller feedback all move on the beat through Unreal's Quartz audio system, with every synesthetic layer switchable so the effect can be compared against the bare canvas.</span><span data-de>Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen — jede synästhetische Ebene einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen.</span></p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="dynamism" data-file="assets/docs/dynamism.pdf" data-pages="13" data-size="2.7 MB" data-title="Dynamism in Practice">
-              <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">13 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 2.7 MB</span>
-            </button>
-          </div>
-        </div>
-      </article>
-      <article class="project" id="noxdrift" data-project="noxdrift">
-        <div class="project-head">
-          <h3 class="project-title">Noxdrift</h3>
-          <p class="subtitle">Momentum and Magnetism</p>
-        </div>
-        <figure class="project-media" data-poster="assets/posters/noxdrift.jpg">
-          <div class="player" data-videos='[{&quot;youtube&quot;:&quot;cy6Xe4qQe4s&quot;,&quot;poster&quot;:&quot;assets/posters/noxdrift.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Trailer&quot;,&quot;de&quot;:&quot;Trailer&quot;},&quot;duration&quot;:&quot;1:12&quot;}]'>
-            <img src="assets/posters/noxdrift.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async">
-            <button type="button" class="play" aria-label="Play Trailer — Noxdrift">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-        <p class="single-video"><span data-en>Trailer</span><span data-de>Trailer</span><span class="duration">1:12</span></p>
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-            <dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Vision keeper, production manager, game design, technical and environment art</span><span data-de>Vision Keeper, Production Manager, Game Design, Technical und Environment Art</span></dd>
-            <dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>4th semester team project, shown at German Dev Days</span><span data-de>Teamprojekt im 4. Semester, gezeigt auf den German Dev Days</span></dd>
-            <dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unreal Engine</span><span data-de>Unreal Engine</span></dd>
-            <dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2022</span><span data-de>2022</span></dd>
-          </dl>
-          <p class="summary"><span data-en>A parkour game inside a pill-shaped generation ship, split between the rich on top and the poor at the bottom. I pitched it, led the team, and designed the magnet mechanic that makes it work: matching an obstacle's polarity repels you, mismatching sticks you to it, and momentum carries between the two. I also built most of the environment assets and the modular magnetic obstacles.</span><span data-de>Ein Parkourspiel in einem pillenförmigen Generationenschiff, getrennt in Reiche oben und Arme unten. Ich habe es gepitcht, das Team geleitet und die Magnetmechanik entworfen, die es trägt: gleiche Polarität stößt ab, ungleiche haftet an, und der Schwung trägt zwischen beidem weiter. Die meisten Environment-Assets und die modularen magnetischen Hindernisse stammen ebenfalls von mir.</span></p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="noxdrift" data-file="assets/docs/noxdrift.pdf" data-pages="12" data-size="3.2 MB" data-title="Noxdrift">
-              <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">12 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 3.2 MB</span>
-            </button>
-          </div>
-        </div>
-      </article>
-      <article class="project" id="paws-and-leaves" data-project="paws-and-leaves">
-        <div class="project-head">
-          <h3 class="project-title">Paws and Leaves</h3>
-          <p class="subtitle">Living Woods</p>
-        </div>
-        <figure class="project-media" data-poster="assets/posters/paws-and-leaves.jpg">
-          <div class="player" data-videos='[{&quot;youtube&quot;:&quot;d0Dh2Avc1sY&quot;,&quot;poster&quot;:&quot;assets/posters/paws-and-leaves.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Seasonal environment&quot;,&quot;de&quot;:&quot;Jahreszeiten-Umgebung&quot;},&quot;duration&quot;:&quot;1:22&quot;},{&quot;youtube&quot;:&quot;9jmgAJ14kKc&quot;,&quot;poster&quot;:&quot;assets/posters/paws-and-leaves-animals.jpg&quot;,&quot;title&quot;:{&quot;en&quot;:&quot;Animals&quot;,&quot;de&quot;:&quot;Tiere&quot;},&quot;duration&quot;:&quot;2:45&quot;}]'>
-            <img src="assets/posters/paws-and-leaves.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async">
-            <button type="button" class="play" aria-label="Play Seasonal environment — Paws and Leaves">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-        <div class="switcher">
-          <button type="button" data-video="0" aria-pressed="true"><span data-en>Seasonal environment</span><span data-de>Jahreszeiten-Umgebung</span><span class="duration">1:22</span></button>
-          <button type="button" data-video="1" aria-pressed="false"><span data-en>Animals</span><span data-de>Tiere</span><span class="duration">2:45</span></button>
-        </div>
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-            <dt><span data-en>Role</span><span data-de>Rolle</span></dt><dd><span data-en>Environment art, vegetation, shaders, generalist support</span><span data-de>Environment Art, Vegetation, Shader, Generalist</span></dd>
-            <dt><span data-en>Context</span><span data-de>Kontext</span></dt><dd><span data-en>Compulsory internship and part-time role at grownarts</span><span data-de>Pflichtpraktikum und Teilzeitstelle bei grownarts</span></dd>
-            <dt><span data-en>Engine</span><span data-de>Engine</span></dt><dd><span data-en>Unity</span><span data-de>Unity</span></dd>
-            <dt><span data-en>Year</span><span data-de>Jahr</span></dt><dd><span data-en>2022–2023</span><span data-de>2022–2023</span></dd>
-          </dl>
-          <p class="summary"><span data-en>A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas.</span><span data-de>Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit — dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas.</span></p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="paws-and-leaves" data-file="assets/docs/paws-and-leaves.pdf" data-pages="10" data-size="1.9 MB" data-title="Paws and Leaves">
-              <span data-en>Documentation</span><span data-de>Dokumentation</span><span class="note">10 <span data-en>pages</span><span data-de>Seiten</span> · PDF · 1.9 MB</span>
-            </button>
-          </div>
-        </div>
-      </article>
-  </section>
-
-  <section class="background" id="background">
-    <div class="section-head">
-      <h2><span data-en>Background</span><span data-de>Werdegang</span></h2>
-    </div>
-    <div class="rows">
+  <section class="background">
         <div class="row">
-          <p class="period">2026</p>
-          <div>
+          <p class="row-label">2026</p>
+          <div class="row-body">
             <h3><span data-en>Professional chef, Hotel Jagdschloss Kranichstein</span><span data-de>Koch, Hotel Jagdschloss Kranichstein</span></h3>
-            <p class="detail"><span data-en>À la carte, breakfast and buffet service, plus organisational work.</span><span data-de>À-la-carte-, Frühstücks- und Buffetservice, dazu organisatorische Aufgaben.</span></p>
+            <p><span data-en>À la carte, breakfast and buffet service, plus organisational work.</span><span data-de>À-la-carte-, Frühstücks- und Buffetservice, dazu organisatorische Aufgaben.</span></p>
           </div>
         </div>
         <div class="row">
-          <p class="period">2024–2026</p>
-          <div>
+          <p class="row-label">2024–2026</p>
+          <div class="row-body">
             <h3><span data-en>Chef's training, Peter Behrens Schule Darmstadt</span><span data-de>Kochausbildung, Peter Behrens Schule Darmstadt</span></h3>
-            <p class="detail"><span data-en>Shortened two-year dual training.</span><span data-de>Verkürzte zweijährige duale Ausbildung.</span></p>
+            <p><span data-en>Shortened two-year dual training.</span><span data-de>Verkürzte zweijährige duale Ausbildung.</span></p>
           </div>
         </div>
         <div class="row">
-          <p class="period">2022–2023</p>
-          <div>
+          <p class="row-label">2022–2023</p>
+          <div class="row-body">
             <h3><span data-en>Part-time game artist, grownarts</span><span data-de>Teilzeit-Game-Artist, grownarts</span></h3>
-            <p class="detail"><span data-en>Animated animal characters, plus shaders for terrain, props and environmental VFX.</span><span data-de>Animierte Tiercharaktere, dazu Shader für Terrain, Props und Environmental VFX.</span></p>
+            <p><span data-en>Animated animal characters, plus shaders for terrain, props and environmental VFX.</span><span data-de>Animierte Tiercharaktere, dazu Shader für Terrain, Props und Environmental VFX.</span></p>
           </div>
         </div>
         <div class="row">
-          <p class="period">2022</p>
-          <div>
+          <p class="row-label">2022</p>
+          <div class="row-body">
             <h3><span data-en>Compulsory internship, environment art, grownarts</span><span data-de>Pflichtpraktikum, Environment Art, grownarts</span></h3>
-            <p class="detail"><span data-en>Environment shaders for vegetation, trees, props and ambient VFX on the Paws and Leaves prototype.</span><span data-de>Environment-Shader für Vegetation, Bäume, Props und Ambient-VFX am Paws-and-Leaves-Prototyp.</span></p>
+            <p><span data-en>Environment shaders for vegetation, trees, props and ambient VFX on the Paws and Leaves prototype.</span><span data-de>Environment-Shader für Vegetation, Bäume, Props und Ambient-VFX am Paws-and-Leaves-Prototyp.</span></p>
           </div>
         </div>
         <div class="row">
-          <p class="period">2020–2024</p>
-          <div>
+          <p class="row-label">2020–2024</p>
+          <div class="row-body">
             <h3><span data-en>BA Animation &amp; Game, Hochschule Darmstadt</span><span data-de>BA Animation &amp; Game, Hochschule Darmstadt</span></h3>
-            <p class="detail"><span data-en>Game projects in changing teams, most of them with me in a leading role.</span><span data-de>Spielprojekte in wechselnden Teams, meistens mit mir in leitender Rolle.</span></p>
+            <p><span data-en>Game projects in changing teams, most of them with me in a leading role.</span><span data-de>Spielprojekte in wechselnden Teams, meistens mit mir in leitender Rolle.</span></p>
           </div>
         </div>
-    </div>
-    <div class="tools">
-      <h3><span data-en>Tools</span><span data-de>Werkzeuge</span></h3>
-      <p>Blender, Substance Painter, ZBrush, Unreal Engine, Unity, Amplify Shader Editor, Affinity Suite, Photoshop, Jira</p>
-    </div>
+        <div class="row">
+          <p class="row-label"><span data-en>Tools</span><span data-de>Werkzeuge</span></p>
+          <div class="row-body">
+            <p>Blender, Substance Painter, ZBrush, Unreal Engine 5, Unity, Amplify Shader Editor, Affinity Suite, Photoshop, Jira</p>
+          </div>
+        </div>
+  </section>
+
+  <section class="other-games">
+      <article class="other">
+        <div class="other-text">
+          <h3><a href="https://bee-and-frog.itch.io/waldeinsamkeit" target="_blank" rel="noopener noreferrer">Waldeinsamkeit</a></h3>
+          <p><span data-en>A narrative 2.5D game about Cat and Dog, growing up and the expectations of others. Made with Bee &amp; Frog as a third-semester project at h_da.</span><span data-de>Ein narratives 2.5D-Spiel über Cat und Dog, das Erwachsenwerden und die Erwartungen anderer. Mit Bee &amp; Frog entstanden als Projekt im 3. Semester an der h_da.</span></p>
+        </div>
+        <div class="shots">
+          <a href="https://bee-and-frog.itch.io/waldeinsamkeit" target="_blank" rel="noopener noreferrer"><img src="assets/itch/waldeinsamkeit-1.jpg" alt="Waldeinsamkeit gameplay" loading="lazy" decoding="async"></a>
+          <a href="https://bee-and-frog.itch.io/waldeinsamkeit" target="_blank" rel="noopener noreferrer"><img src="assets/itch/waldeinsamkeit-2.jpg" alt="Waldeinsamkeit scene" loading="lazy" decoding="async"></a>
+        </div>
+      </article>
+      <article class="other">
+        <div class="other-text">
+          <h3><a href="https://xkeaton.itch.io/just-one-minute-mom" target="_blank" rel="noopener noreferrer">Just One Minute, Mom!</a></h3>
+          <p><span data-en>A short boss fight against a computer virus with roguelike elements, set in a teenager's bedroom in 2007. Team project at h_da.</span><span data-de>Ein kurzer Bosskampf gegen einen Computervirus mit Roguelike-Elementen, im Kinderzimmer eines Teenagers im Jahr 2007. Teamprojekt an der h_da.</span></p>
+        </div>
+        <div class="shots">
+          <a href="https://xkeaton.itch.io/just-one-minute-mom" target="_blank" rel="noopener noreferrer"><img src="assets/itch/jomm-1.jpg" alt="Just One Minute, Mom! gameplay" loading="lazy" decoding="async"></a>
+          <a href="https://xkeaton.itch.io/just-one-minute-mom" target="_blank" rel="noopener noreferrer"><img src="assets/itch/jomm-2.jpg" alt="Just One Minute, Mom! boss fight" loading="lazy" decoding="async"></a>
+        </div>
+      </article>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-main">
-      <p>Denis Melcher · 2026</p>
-      <p class="legal"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
-    </div>
-    <p class="footer-note"><span data-en>Built by hand as a static page. No trackers, no cookies, no analytics.</span><span data-de>Von Hand als statische Seite gebaut. Keine Tracker, keine Cookies, keine Analytics.</span></p>
+    <a href="impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
+    <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutz</a>
   </div>
 </footer>
 
 <dialog class="doc" id="doc" aria-labelledby="doc-title">
   <div class="doc-bar">
-    <div class="doc-title-wrap">
+    <div>
       <h2 id="doc-title">Documentation</h2>
       <p class="doc-meta" id="doc-meta"></p>
     </div>
     <div class="doc-actions">
-      <a class="doc-download" id="doc-download" href="#" download>Download PDF</a>
+      <a class="doc-download" id="doc-download" href="#" target="_blank" rel="noopener noreferrer">Download PDF</a>
       <button type="button" class="doc-close" id="doc-close">Close</button>
     </div>
   </div>

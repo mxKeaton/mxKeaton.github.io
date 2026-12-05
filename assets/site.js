@@ -1,6 +1,6 @@
-// Language, inline video players, documentation overlay.
-// Everything degrades gracefully: without this file the page still reads,
-// and the PDFs are reachable through the download link.
+// Language, video tabs, documentation overlay.
+// Without this file the page still reads: every video is a native <video>
+// element with controls and its own source.
 
 (function () {
   var html = document.documentElement;
@@ -27,58 +27,32 @@
   });
   setLang(currentLang, false);
 
-  /* --- Inline video player -------------------------------------------- */
-  function embedUrl(video) {
-    return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.youtube) +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-  }
+  /* --- Video tabs ----------------------------------------------------- */
+  document.querySelectorAll('.reel').forEach(function (reel) {
+    var video = reel.querySelector('video');
+    var source = video.querySelector('source');
+    var tabs = reel.querySelectorAll('.reel-tabs button');
+    if (!video || !source || !tabs.length) return;
 
-  document.querySelectorAll('.player').forEach(function (player) {
-    var videos = JSON.parse(player.dataset.videos || '[]');
-    if (!videos.length) return;
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        var wasPlaying = !video.paused && !video.ended;
 
-    var figure = player.closest('.project-media');
-    var switcher = figure ? figure.querySelectorAll('.switcher button') : [];
-    var index = 0;
-    var playing = false;
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-selected', String(t === tab));
+        });
 
-    function paintPoster() {
-      var img = player.querySelector('img');
-      if (img && img.getAttribute('src') !== videos[index].poster) {
-        img.setAttribute('src', videos[index].poster);
-      }
-      var button = player.querySelector('.play');
-      if (button) {
-        button.setAttribute('aria-label', 'Play ' + videos[index].title.en);
-      }
-      switcher.forEach(function (b, i) {
-        b.setAttribute('aria-pressed', String(i === index));
-      });
-    }
-
-    function play() {
-      var frame = document.createElement('iframe');
-      frame.src = embedUrl(videos[index]);
-      frame.title = videos[index].title.en;
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.allowFullscreen = true;
-      frame.loading = 'eager';
-      player.replaceChildren(frame);
-      playing = true;
-    }
-
-    player.addEventListener('click', function (event) {
-      if (event.target.closest('.play')) play();
-    });
-
-    switcher.forEach(function (button, i) {
-      button.addEventListener('click', function () {
-        index = i;
-        if (playing) { play(); } else { paintPoster(); }
+        source.src = tab.dataset.src;
+        video.setAttribute('poster', tab.dataset.poster);
+        if (tab.dataset.label) video.setAttribute('aria-label', tab.dataset.label);
+        video.load();
+        if (wasPlaying) {
+          var started = video.play();
+          if (started && started.catch) started.catch(function () {});
+        }
       });
     });
-
-    paintPoster();
   });
 
   /* --- Documentation overlay ------------------------------------------ */
@@ -94,7 +68,9 @@
   function renderDocMeta() {
     if (!openDoc) return;
     var pages = openDoc.pages;
-    var unit = currentLang === 'de' ? (pages === 1 ? 'Seite' : 'Seiten') : (pages === 1 ? 'page' : 'pages');
+    var unit = currentLang === 'de'
+      ? (pages === 1 ? 'Seite' : 'Seiten')
+      : (pages === 1 ? 'page' : 'pages');
     metaEl.textContent = pages + ' ' + unit + ' · PDF' + (openDoc.size ? ' · ' + openDoc.size : '');
   }
 
@@ -103,13 +79,13 @@
       openDoc = {
         title: button.dataset.title,
         file: button.dataset.file,
-        pages: button.dataset.pages,
+        pages: parseInt(button.dataset.pages, 10) || 1,
         size: button.dataset.size
       };
       titleEl.textContent = openDoc.title;
       downloadEl.href = openDoc.file;
       renderDocMeta();
-      frame.src = openDoc.file + '#view=FitH';
+      frame.src = openDoc.file + '#view=FitH&navpanes=0';
       dialog.showModal();
     });
   });

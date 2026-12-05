@@ -24,7 +24,9 @@ const bytes = (file) => {
 
 const label = (v, lang) => (typeof v === 'string' ? v : v[lang]);
 
-const { site, profile, work, background, footer } = data;
+const NEW_TAB = ' target="_blank" rel="noopener noreferrer"';
+
+const { site, profile, projects, background, otherGames } = data;
 
 const head = (title, description, canonical) => `<!doctype html>
 <html lang="en" data-lang="en">
@@ -58,130 +60,132 @@ const head = (title, description, canonical) => `<!doctype html>
 </script>
 </head>`;
 
-const langToggle = `    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
-      <button type="button" data-set-lang="de" aria-pressed="false" lang="de">DE</button>
-    </div>`;
-
-const projectEntry = ({ id, title, subtitle, meta, summary, videos, doc }, index) => {
-  const primary = videos[0];
+const projectEntry = ({ id, title, subtitle, meta, summary, videos, doc, game }) => {
+  const first = videos[0];
   const pages = doc.pages;
   const size = bytes(doc.file);
-  const switcher =
-    videos.length > 1
-      ? `        <div class="switcher">
-          ${videos
-            .map(
-              (v, i) =>
-                `<button type="button" data-video="${i}" aria-pressed="${i === 0}">${t(v.title)}<span class="duration">${esc(v.duration)}</span></button>`
-            )
-            .join('\n          ')}
-        </div>`
-      : `        <p class="single-video">${t(primary.title)}<span class="duration">${esc(primary.duration)}</span></p>`;
 
-  return `      <article class="project" id="${esc(id)}" data-project="${esc(id)}">
-        <div class="project-head">
-          <h3 class="project-title">${esc(title)}</h3>
-          <p class="subtitle">${esc(subtitle)}</p>
+  const tabs = videos
+    .map(
+      (v, i) => `<button type="button" role="tab" id="tab-${esc(id)}-${i}" aria-selected="${i === 0}" aria-controls="reel-${esc(id)}"
+              data-src="${esc(v.src)}" data-poster="${esc(v.poster)}" data-label="${esc(`${title} — ${label(v.title, 'en')}`)}">${t(v.title)}<span class="dur">${esc(v.duration)}</span></button>`
+    )
+    .join('\n          ');
+
+  const gameLink = game
+    ? `\n          <a class="btn" href="${esc(game.url)}"${NEW_TAB}>${t(game.label)}</a>`
+    : '';
+
+  return `      <article class="project" id="${esc(id)}">
+        <h2 class="project-title">${esc(title)}</h2>
+        <p class="subtitle">${esc(subtitle)}</p>
+
+        <div class="reel">
+          <div class="reel-tabs" role="tablist" aria-label="${esc(title)} videos">
+          ${tabs}
+          </div>
+          <video id="reel-${esc(id)}" class="reel-video" controls preload="metadata" playsinline
+                 poster="${esc(first.poster)}"
+                 aria-label="${esc(`${title} — ${label(first.title, 'en')}`)}">
+            <source src="${esc(first.src)}" type="video/mp4">
+            <a href="${esc(first.src)}"${NEW_TAB}>${esc(label(first.title, 'en'))}</a>
+          </video>
         </div>
-        <figure class="project-media" data-poster="${esc(primary.poster)}">
-          <div class="player" data-videos='${esc(JSON.stringify(videos))}'>
-            <img src="${esc(primary.poster)}" alt="" width="1440" height="810"${index ? ' loading="lazy"' : ''} decoding="async">
-            <button type="button" class="play" aria-label="${esc(`Play ${label(primary.title, 'en')} — ${title}`)}">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-          </div>
-          <figcaption>
-${switcher}
-          </figcaption>
-        </figure>
-        <div class="project-body">
-          <dl class="meta">
-${meta.map((m) => `            <dt>${t(m.label)}</dt><dd>${t(m.value)}</dd>`).join('\n')}
-          </dl>
-          <p class="summary">${t(summary)}</p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="${esc(id)}" data-file="${esc(doc.file)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
-              ${t({ en: 'Documentation', de: 'Dokumentation' })}<span class="note">${esc(pages)} <span data-en>pages</span><span data-de>Seiten</span> · PDF${size ? ` · ${esc(size)}` : ''}</span>
-            </button>
-          </div>
+
+        <dl class="meta">
+${meta.map((m) => `          <div><dt>${t(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('\n')}
+        </dl>
+
+        <p class="summary">${t(summary)}</p>
+
+        <div class="actions">
+          <button type="button" class="btn doc-button" data-file="${esc(doc.file)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
+            ${t({ en: 'Documentation', de: 'Dokumentation' })}<span class="note">${esc(pages)} <span data-en>pages</span><span data-de>Seiten</span> · PDF${size ? ` · ${esc(size)}` : ''}</span>
+          </button>${gameLink}
         </div>
       </article>`;
 };
 
 const backgroundRow = (e) => `        <div class="row">
-          <p class="period">${esc(e.period)}</p>
-          <div>
+          <p class="row-label">${esc(e.period)}</p>
+          <div class="row-body">
             <h3>${t(e.title)}</h3>
-            <p class="detail">${t(e.detail)}</p>
+            <p>${t(e.detail)}</p>
           </div>
         </div>`;
 
+const otherGame = (g) => `      <article class="other">
+        <div class="other-text">
+          <h3><a href="${esc(g.url)}"${NEW_TAB}>${esc(g.title)}</a></h3>
+          <p>${t(g.description)}</p>
+        </div>
+        <div class="shots">
+${g.shots
+  .map((s) => `          <a href="${esc(g.url)}"${NEW_TAB}><img src="${esc(s.src)}" alt="${esc(label(s.alt, 'en'))}" loading="lazy" decoding="async"></a>`)
+  .join('\n')}
+        </div>
+      </article>`;
+
 const profileLinks = profile.links
-  .map((l) => `<a href="${esc(l.url)}"${l.url.startsWith('http') ? ' rel="me noopener"' : ''}>${t(l.label)}</a>`)
-  .join('\n          ');
+  .map((l) => `<a href="${esc(l.url)}"${l.url.startsWith('http') ? `${NEW_TAB} rel="me noopener noreferrer"` : NEW_TAB}>${t(l.label)}</a>`)
+  .join('\n        ');
 
 const html = `${head(site.title, label(site.description, 'en'), site.baseUrl)}
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <p class="name">${esc(profile.name)}</p>
-${langToggle}
-  </div>
-</header>
-
 <main class="wrap">
-  <section class="intro">
-    <h1 class="role">${t(profile.role)}</h1>
+  <div class="lang-row">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-set-lang="de" aria-pressed="false" lang="de">DE</button>
+    </div>
+  </div>
+
+  <header class="intro">
+    <h1>${esc(profile.name)}</h1>
+    <p class="role">${t(profile.role)}</p>
     <p class="statement">${t(profile.statement)}</p>
     <p class="status">${t(profile.status)}</p>
-    <nav class="links" aria-label="Contact and profiles">
-          ${profileLinks}
+    <nav class="links" aria-label="Profiles and contact">
+        ${profileLinks}
     </nav>
+  </header>
+
+  <section class="projects" id="work">
+${projects.map(projectEntry).join('\n')}
   </section>
 
-  <section class="work" id="work">
-    <div class="section-head">
-      <h2>${t(work.heading)}</h2>
-      <p class="hint">${t(work.hint)}</p>
-    </div>
-${work.projects.map(projectEntry).join('\n')}
-  </section>
-
-  <section class="background" id="background">
-    <div class="section-head">
-      <h2>${t(background.heading)}</h2>
-    </div>
-    <div class="rows">
+  <section class="background">
 ${background.entries.map(backgroundRow).join('\n')}
-    </div>
-    <div class="tools">
-      <h3>${t(background.tools.heading)}</h3>
-      <p>${background.tools.items.map(esc).join(', ')}</p>
-    </div>
+        <div class="row">
+          <p class="row-label">${t(background.tools.label)}</p>
+          <div class="row-body">
+            <p>${background.tools.items.map(esc).join(', ')}</p>
+          </div>
+        </div>
+  </section>
+
+  <section class="other-games">
+${otherGames.map(otherGame).join('\n')}
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-main">
-      <p>${esc(profile.name)} · ${new Date().getFullYear()}</p>
-      <p class="legal"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
-    </div>
-    <p class="footer-note">${t(footer.note)}</p>
+    <a href="impressum.html"${NEW_TAB}>Impressum</a>
+    <a href="datenschutz.html"${NEW_TAB}>Datenschutz</a>
   </div>
 </footer>
 
 <dialog class="doc" id="doc" aria-labelledby="doc-title">
   <div class="doc-bar">
-    <div class="doc-title-wrap">
+    <div>
       <h2 id="doc-title">Documentation</h2>
       <p class="doc-meta" id="doc-meta"></p>
     </div>
     <div class="doc-actions">
-      <a class="doc-download" id="doc-download" href="#" download>Download PDF</a>
+      <a class="doc-download" id="doc-download" href="#"${NEW_TAB}>Download PDF</a>
       <button type="button" class="doc-close" id="doc-close">Close</button>
     </div>
   </div>
@@ -200,10 +204,10 @@ const legal = (title, body) => `${head(title, title, site.baseUrl + title.toLowe
   .replace(/<html lang="en" data-lang="en">/, '<html lang="de" data-lang="de">')
   .replace(/<script>[\s\S]*?<\/script>\n/, '')}
 <body class="legal-page">
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <p class="name"><a href="index.html">Denis Melcher</a></p>
-    <p class="back"><a href="index.html">Zurück zur Seite</a></p>
+<header class="legal-head">
+  <div class="wrap">
+    <a href="index.html">Denis Melcher</a>
+    <a href="index.html">Zurück zur Seite</a>
   </div>
 </header>
 <main class="wrap legal-body">
@@ -211,7 +215,7 @@ const legal = (title, body) => `${head(title, title, site.baseUrl + title.toLowe
 ${body}
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p class="legal"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p></div>
+  <div class="wrap"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></div>
 </footer>
 </body>
 </html>
@@ -233,9 +237,10 @@ writeFileSync(
   join(root, 'datenschutz.html'),
   legal(
     'Datenschutz',
-    `  <p>Diese Seite ist eine statische Website. Sie setzt keine Cookies, verwendet keine Analyse- oder Trackingdienste und lädt keine externen Schriften oder Skripte.</p>
+    `  <p>Diese Seite ist eine statische Website. Sie setzt keine Cookies, verwendet keine Analyse- oder Trackingdienste und lädt keine externen Schriften, Skripte oder Videos. Alle Videos und Dokumente werden von derselben Domain ausgeliefert.</p>
   <p><strong>Hosting.</strong> Die Seite wird über GitHub Pages bereitgestellt. Beim Aufruf werden durch GitHub technisch notwendige Daten wie die IP-Adresse in Server-Logs verarbeitet. Anbieter ist GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Details: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
-  <p><strong>Videos.</strong> Showreels liegen bei YouTube. Ein Video wird erst geladen, wenn du es auf dieser Seite startest. Erst dann werden Daten an YouTube bzw. Google übermittelt. Vor dem Start findet keine Verbindung statt. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
+  <p><strong>Videos.</strong> Die Videos werden erst geladen, wenn du sie startest. Beim Abspielen werden sie von derselben Domain übertragen; es findet keine Verbindung zu YouTube oder anderen Drittanbietern statt.</p>
+  <p><strong>Externe Links.</strong> Links zu ArtStation, itch.io, YouTube und LinkedIn öffnen sich in einem neuen Tab. Erst mit dem Klick verlässt du diese Seite; ab dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
   <p><strong>Sprache.</strong> Die gewählte Sprache wird im lokalen Speicher deines Browsers (localStorage) gespeichert. Diese Information verlässt dein Gerät nicht.</p>
   <p><strong>Kontakt.</strong> Wenn du mir per E-Mail schreibst, verarbeite ich deine Angaben zur Beantwortung der Anfrage.</p>
   <p>Auskunft, Berichtigung und Löschung deiner Daten kannst du jederzeit unter <a href="mailto:denismelcherrr@gmail.com">denismelcherrr@gmail.com</a> verlangen.</p>`
