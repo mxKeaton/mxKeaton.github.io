@@ -84,17 +84,6 @@ const projectEntry = ({ id, title, subtitle, meta, summary, videos, doc }, index
           <h3 class="project-title">${esc(title)}</h3>
           <p class="subtitle">${esc(subtitle)}</p>
         </div>
-        <div class="project-body">
-          <dl class="meta">
-${meta.map((m) => `            <dt>${t(m.label)}</dt><dd>${t(m.value)}</dd>`).join('\n')}
-          </dl>
-          <p class="summary">${t(summary)}</p>
-          <div class="actions">
-            <button type="button" class="doc-button" data-doc="${esc(id)}" data-file="${esc(doc.file)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
-              ${t({ en: 'Documentation', de: 'Dokumentation' })}<span class="note">${esc(pages)} <span data-en>pages</span><span data-de>Seiten</span> · PDF${size ? ` · ${esc(size)}` : ''}</span>
-            </button>
-          </div>
-        </div>
         <figure class="project-media" data-poster="${esc(primary.poster)}">
           <div class="player" data-videos='${esc(JSON.stringify(videos))}'>
             <img src="${esc(primary.poster)}" alt="" width="1440" height="810"${index ? ' loading="lazy"' : ''} decoding="async">
@@ -106,6 +95,17 @@ ${meta.map((m) => `            <dt>${t(m.label)}</dt><dd>${t(m.value)}</dd>`).jo
 ${switcher}
           </figcaption>
         </figure>
+        <div class="project-body">
+          <dl class="meta">
+${meta.map((m) => `            <dt>${t(m.label)}</dt><dd>${t(m.value)}</dd>`).join('\n')}
+          </dl>
+          <p class="summary">${t(summary)}</p>
+          <div class="actions">
+            <button type="button" class="doc-button" data-doc="${esc(id)}" data-file="${esc(doc.file)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
+              ${t({ en: 'Documentation', de: 'Dokumentation' })}<span class="note">${esc(pages)} <span data-en>pages</span><span data-de>Seiten</span> · PDF${size ? ` · ${esc(size)}` : ''}</span>
+            </button>
+          </div>
+        </div>
       </article>`;
 };
 
