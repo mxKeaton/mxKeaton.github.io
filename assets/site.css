@@ -179,12 +179,6 @@ h1 {
   line-height: 1.55;
 }
 
-.status {
-  margin-top: 14px;
-  font-size: 0.9375rem;
-  color: var(--ink-soft);
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

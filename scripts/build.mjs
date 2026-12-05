@@ -146,7 +146,6 @@ const html = `${head(site.title, label(site.description, 'en'), site.baseUrl)}
     <h1>${esc(profile.name)}</h1>
     <p class="role">${t(profile.role)}</p>
     <p class="statement">${t(profile.statement)}</p>
-    <p class="status">${t(profile.status)}</p>
     <nav class="links" aria-label="Profiles and contact">
         ${profileLinks}
     </nav>
