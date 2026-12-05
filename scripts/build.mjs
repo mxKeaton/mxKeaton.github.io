@@ -68,7 +68,7 @@ const projectEntry = ({ id, title, subtitle, meta, summary, videos, doc, game })
   const tabs = videos
     .map(
       (v, i) => `<button type="button" role="tab" id="tab-${esc(id)}-${i}" aria-selected="${i === 0}" aria-controls="reel-${esc(id)}"
-              data-src="${esc(v.src)}" data-poster="${esc(v.poster)}" data-label="${esc(`${title} — ${label(v.title, 'en')}`)}">${t(v.title)}<span class="dur">${esc(v.duration)}</span></button>`
+              data-src="${esc(v.src)}" data-poster="${esc(v.poster)}" data-label="${esc(`${title}, ${label(v.title, 'en')}`)}">${t(v.title)}<span class="dur">${esc(v.duration)}</span></button>`
     )
     .join('\n          ');
 
@@ -86,7 +86,7 @@ const projectEntry = ({ id, title, subtitle, meta, summary, videos, doc, game })
           </div>
           <video id="reel-${esc(id)}" class="reel-video" controls preload="metadata" playsinline
                  poster="${esc(first.poster)}"
-                 aria-label="${esc(`${title} — ${label(first.title, 'en')}`)}">
+                 aria-label="${esc(`${title}, ${label(first.title, 'en')}`)}">
             <source src="${esc(first.src)}" type="video/mp4">
             <a href="${esc(first.src)}"${NEW_TAB}>${esc(label(first.title, 'en'))}</a>
           </video>
@@ -156,18 +156,19 @@ const html = `${head(site.title, label(site.description, 'en'), site.baseUrl)}
 ${projects.map(projectEntry).join('\n')}
   </section>
 
-  <section class="background">
-${background.entries.map(backgroundRow).join('\n')}
-        <div class="row">
-          <p class="row-label">${t(background.tools.label)}</p>
-          <div class="row-body">
-            <p>${background.tools.items.map(esc).join(', ')}</p>
-          </div>
-        </div>
-  </section>
-
   <section class="other-games">
 ${otherGames.map(otherGame).join('\n')}
+  </section>
+
+  <section class="background">
+${background.entries.map(backgroundRow).join('\n')}
+  </section>
+
+  <section class="tools">
+    <h2 class="tools-title">${t(background.tools.label)}</h2>
+    <ul class="tools-list">
+${background.tools.items.map((i) => `      <li>${esc(i)}</li>`).join('\n')}
+    </ul>
   </section>
 </main>
 

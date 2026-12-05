@@ -69,6 +69,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 html[data-lang="en"] [data-de],
 html[data-lang="de"] [data-en] { display: none; }
 
@@ -148,26 +153,30 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 
 h1 {
   font-family: var(--serif);
-  font-size: clamp(2.25rem, 5.6vw, 3.9rem);
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  line-height: 0.99;
+  letter-spacing: -0.028em;
+  font-variation-settings: "opsz" 72;
 }
 
 .role {
-  margin-top: 4px;
+  margin-top: 8px;
   font-family: var(--serif);
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
   font-weight: 300;
   line-height: 1.2;
   color: var(--ink-soft);
+  font-variation-settings: "opsz" 32;
 }
 
 .statement {
   margin-top: clamp(24px, 3vw, 40px);
-  max-width: var(--measure);
-  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  max-width: 56ch;
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
   font-weight: 300;
+  line-height: 1.55;
 }
 
 .status {
@@ -199,10 +208,11 @@ h1 {
 
 .project-title {
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  font-variation-settings: "opsz" 56;
 }
 
 .subtitle {
@@ -225,7 +235,7 @@ h1 {
 
 .reel-tabs button {
   flex: 1 1 auto;
-  padding: 11px 18px;
+  padding: 12px 20px;
   background: var(--paper);
   border: 0;
   border-right: 1px solid var(--ink);
@@ -236,6 +246,7 @@ h1 {
 }
 
 .reel-tabs button:last-child { border-right: 0; }
+.reel-tabs button:focus-visible { outline-offset: -3px; }
 .reel-tabs button:hover { background: #f2f2f2; }
 
 .reel-tabs button[aria-selected="true"] {
@@ -263,9 +274,10 @@ h1 {
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 40px;
+  gap: 5px 36px;
   margin-top: clamp(18px, 2.5vw, 26px);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .meta div { display: flex; gap: 8px; }
@@ -273,24 +285,29 @@ h1 {
 .meta dd { margin: 0; max-width: 42ch; }
 
 .summary {
-  margin-top: 16px;
-  max-width: var(--measure);
-  font-size: 0.9375rem;
+  margin-top: 18px;
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
   gap: 10px;
-  margin-top: clamp(18px, 2.5vw, 24px);
+  margin-top: clamp(18px, 2.5vw, 26px);
 }
 
 .btn {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 1px;
-  padding: 9px 15px;
+  padding: 10px 16px;
   background: none;
   border: 1px solid var(--ink);
   color: var(--ink);
@@ -316,7 +333,7 @@ h1 {
 
 /* --- Background -------------------------------------------------------- */
 .background {
-  margin-top: clamp(48px, 7vw, 88px);
+  margin-top: clamp(40px, 5.5vw, 68px);
   border-top: 1px solid var(--ink);
 }
 
@@ -363,15 +380,20 @@ h1 {
 
 .other-text h3 {
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 40;
 }
 
 .other-text p {
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  max-width: 42ch;
+  margin-top: 8px;
+  max-width: 40ch;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.55;
 }
 
 .shots {
@@ -382,6 +404,8 @@ h1 {
 }
 
 .shots a { display: block; }
+.shots a img { transition: opacity 0.15s ease; }
+.shots a:hover img { opacity: 0.8; }
 
 .shots img {
   display: block;
@@ -389,6 +413,30 @@ h1 {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #000;
+}
+
+/* --- Tools ------------------------------------------------------------- */
+.tools {
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+
+.tools-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 78ch;
+  font-size: 0.9375rem;
 }
 
 /* --- Footer ------------------------------------------------------------ */

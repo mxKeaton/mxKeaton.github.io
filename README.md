@@ -44,6 +44,7 @@ page works without JavaScript and toggles instantly.
    still in `assets/posters/`.
 2. Add an entry to `projects` in `content/site.json`. Copy an existing one. `videos[0]` is
    the tab that is selected first; each extra video becomes another tab above the player.
+   The order used throughout is trailer, showreel, gameplay.
    `game` is optional and adds a link to the itch.io page.
 3. `node scripts/build.mjs`.
 
@@ -74,9 +75,10 @@ scripts/media.sh ../
 
 - **PDFs** are recompressed to roughly a tenth of their size at 170 dpi, still sharp at
   100 % on screen.
-- **Videos** are H.264 with a bitrate cap, so every file stays under GitHub's 100 MB limit
-  and starts playing after the first few hundred kilobytes. `belong-gameplay.mp4` is the one
-  real compromise: twelve minutes of gameplay only fit at 720p and 900 kbit/s.
+- **Videos** are H.264 at 1080p with a bitrate cap, so every file stays under GitHub's 100 MB
+  limit and starts playing after the first few hundred kilobytes. `belong-gameplay.mp4` is a
+  four minute excerpt (6:30 to 10:30 of the recording), because the full twelve minutes would
+  not fit under 100 MB at a quality worth showing.
 - **Two trailers** only exist on YouTube; the script pulls them from the channel with
   `yt-dlp`. Three posters are the title cards from YouTube, seven are frames from the reels.
 - **itch.io stills** are pulled from the two store pages.

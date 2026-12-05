@@ -45,11 +45,14 @@ pdf 3143726_Melcher_PawsAndLeavesProjectDocumentation.pdf paws-and-leaves
 # --- Videos ------------------------------------------------------------------
 # H.264 with a bitrate cap, so every file stays well under GitHub's 100 MB
 # limit and still starts playing after the first few hundred kilobytes.
-# width crf maxrate
+# src out width crf maxrate [start] [length]
 video() {
-  local src="$1" out="$VIDEO/$2" w="$3" crf="$4" max="$5"
+  local src="$1" out="$VIDEO/$2" w="$3" crf="$4" max="$5" ss="${6:-}" dur="${7:-}"
   [ -f "$src" ] || { echo "skip (missing): $src" >&2; return 0; }
-  ffmpeg -v error -y -i "$src" -vf "scale=$w:-2" \
+  local trim=()
+  [ -n "$ss" ] && trim+=(-ss "$ss")
+  [ -n "$dur" ] && trim+=(-t "$dur")
+  ffmpeg -v error -y "${trim[@]}" -i "$src" -vf "scale=$w:-2" \
     -c:v libx264 -profile:v high -crf "$crf" -maxrate "$max" -bufsize "$((${max%k} * 2))k" \
     -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -ac 2 -movflags +faststart "$out"
   printf 'video %-26s %8s\n' "$2" "$(du -h "$out" | cut -f1)"
@@ -64,7 +67,7 @@ trailer() {
 }
 
 video "$MASTERS/3143726_Melcher_BelongShowreel.mp4"            belong-showreel.mp4   1920 26 2400k
-video "$MASTERS/3143726_Melcher_BelongGameplayVideo.mp4"       belong-gameplay.mp4   1280 30 900k
+video "$MASTERS/3143726_Melcher_BelongGameplayVideo.mp4"       belong-gameplay.mp4   1920 26 2400k 6:30 4:00
 video "$MASTERS/3143726_Melcher_DryadShowreel.mp4"             dryad-showreel.mp4    1920 26 2400k
 video "$MASTERS/3143726_Melcher_DryadTechnicalShowreel.mp4"    dryad-technical.mp4   1920 26 2400k
 video "$MASTERS/3143726_Melcher_DynamismAndSynesthesiaGameplayVideo.mp4" dynamism-gameplay.mp4 1920 26 2400k
@@ -86,7 +89,7 @@ poster() {
 }
 
 poster belong-showreel.mp4  62  belong
-poster belong-gameplay.mp4  180 belong-gameplay
+poster belong-gameplay.mp4  60  belong-gameplay
 poster dryad-showreel.mp4   40  dryad
 poster dryad-technical.mp4  25  dryad-technical
 poster noxdrift-gameplay.mp4 100 noxdrift-gameplay

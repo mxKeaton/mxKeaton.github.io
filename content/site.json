@@ -1,7 +1,7 @@
 {
   "site": {
     "baseUrl": "https://mxkeaton.github.io/",
-    "title": "Denis Melcher — 3D Environment Artist",
+    "title": "Denis Melcher, 3D Environment Artist",
     "description": {
       "en": "3D environment artist with a focus on grass, terrain, foliage and shader systems. Selected work from university projects, an internship at grownarts and my bachelor's thesis.",
       "de": "3D-Environment-Artist mit Schwerpunkt auf Gras-, Terrain-, Vegetations- und Shadersystemen. Ausgewählte Arbeiten aus Universitätsprojekten, einem Praktikum bei grownarts und meiner Bachelorarbeit."
@@ -13,8 +13,8 @@
     "name": "Denis Melcher",
     "role": { "en": "3D Environment Artist", "de": "3D-Environment-Artist" },
     "statement": {
-      "en": "I build game environments from the ground up — grass, terrain, foliage, and the shader systems that hold them together. Most of my university projects were spent in creative leadership as vision keeper and production manager, and what I care about most is the moment a place starts to feel alive and readable at the same time.",
-      "de": "Ich baue Spielumgebungen von Grund auf — Gras, Terrain, Vegetation und die Shadersysteme, die das Ganze zusammenhalten. In den meisten meiner Universitätsprojekte war ich in kreativer Leitung als Vision Keeper und Production Manager tätig, und am wichtigsten ist mir der Moment, in dem ein Ort beginnt, gleichzeitig lebendig und lesbar zu wirken."
+      "en": "I build game environments from the ground up: grass, terrain, foliage, and the shader systems that hold them together. Most of my university projects were spent in creative leadership as vision keeper and production manager, and what I care about most is the moment a place starts to feel alive and readable at the same time.",
+      "de": "Ich baue Spielumgebungen von Grund auf: Gras, Terrain, Vegetation und die Shadersysteme, die das Ganze zusammenhalten. In den meisten meiner Universitätsprojekte war ich in kreativer Leitung als Vision Keeper und Production Manager tätig, und am wichtigsten ist mir der Moment, in dem ein Ort beginnt, gleichzeitig lebendig und lesbar zu wirken."
     },
     "status": {
       "en": "Open to Werkstudent roles in environment art and technical art.",
@@ -45,9 +45,9 @@
         "de": "Eine Bienenkönigin stürzt auf einem von Pilzen überwucherten Alien-Planeten ab und muss mit ihrem Schwarm überleben. Ich habe das Team geleitet, das Gameplay entworfen und den Planeten selbst gebaut: drei Biome mit einem gemeinsamen Terrain-Material, Landscape-Layer, die Runtime Virtual Textures speisen, ein modulares Pilz-Kit aus einem Blueprint-Construction-Script und mein Gras-System aus Dryad, neu gebaut, um jedes Biom zu lesen und Wind, Halmlänge und Farbe selbst anzupassen."
       },
       "videos": [
+        { "src": "assets/video/belong-trailer.mp4", "poster": "assets/posters/belong-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:30" },
         { "src": "assets/video/belong-showreel.mp4", "poster": "assets/posters/belong.jpg", "title": { "en": "Showreel", "de": "Showreel" }, "duration": "4:52" },
-        { "src": "assets/video/belong-gameplay.mp4", "poster": "assets/posters/belong-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "11:58" },
-        { "src": "assets/video/belong-trailer.mp4", "poster": "assets/posters/belong-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:30" }
+        { "src": "assets/video/belong-gameplay.mp4", "poster": "assets/posters/belong-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "4:00" }
       ],
       "doc": { "file": "assets/docs/belong.pdf", "pages": 15 },
       "game": { "url": "https://xkeaton.itch.io/belong", "label": { "en": "Play on itch.io", "de": "Auf itch.io spielen" } }
@@ -64,7 +64,7 @@
       ],
       "summary": {
         "en": "A grass, terrain and transformation system that turns a corrupted brown valley green again, built from scratch for someone else's master's project: blade meshes with hand-made LODs and wind-driven billboards, mask maps baked into single channels, per-blade ground alignment through World Position Offset against a Runtime Virtual Texture of the terrain height, and a radial transition driven by layered 3D Perlin noise.",
-        "de": "Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht — von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise."
+        "de": "Ein Gras-, Terrain- und Transformationssystem, das ein korrumpiertes braunes Tal wieder grün macht, von Grund auf gebaut für das Masterprojekt eines Kommilitonen: Halm-Meshes mit handgebauten LODs und windgetriebenen Billboards, Masken in einzelne Kanäle gebacken, Ausrichtung jedes Halms über World Position Offset gegen eine Runtime Virtual Texture der Terrainhöhe und ein radialer Übergang aus geschichtetem 3D-Perlin-Noise."
       },
       "videos": [
         { "src": "assets/video/dryad-showreel.mp4", "poster": "assets/posters/dryad.jpg", "title": { "en": "Grass system", "de": "Gras-System" }, "duration": "0:52" },
@@ -84,7 +84,7 @@
       ],
       "summary": {
         "en": "My bachelor's thesis: an analysis of synesthesia and dynamism, and a game that applies both in every second of play. An endless three-lane runner where hazards, level elements, UI, VFX and controller feedback all move on the beat through Unreal's Quartz audio system, with every synesthetic layer switchable so the effect can be compared against the bare canvas.",
-        "de": "Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen — jede synästhetische Ebene einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen."
+        "de": "Meine Bachelorarbeit: eine Analyse von Synästhesie und Dynamik, und ein Spiel, das beides in jeder Sekunde anwendet. Ein endloser Drei-Spur-Runner, in dem Hindernisse, Levelelemente, UI, VFX und Controller-Feedback über Unreals Quartz-Audiosystem im Takt laufen. Jede synästhetische Ebene ist einzeln schaltbar, um den Effekt gegen die leere Leinwand zu vergleichen."
       },
       "videos": [
         { "src": "assets/video/dynamism-gameplay.mp4", "poster": "assets/posters/dynamism.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "1:50" }
@@ -106,8 +106,8 @@
         "de": "Ein Parkourspiel in einem pillenförmigen Generationenschiff, getrennt in Reiche oben und Arme unten. Ich habe es gepitcht, das Team geleitet und die Magnetmechanik entworfen, die es trägt: gleiche Polarität stößt ab, ungleiche haftet an, und der Schwung trägt zwischen beidem weiter. Die meisten Environment-Assets und die modularen magnetischen Hindernisse stammen ebenfalls von mir."
       },
       "videos": [
-        { "src": "assets/video/noxdrift-gameplay.mp4", "poster": "assets/posters/noxdrift-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "2:30" },
-        { "src": "assets/video/noxdrift-trailer.mp4", "poster": "assets/posters/noxdrift-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:12" }
+        { "src": "assets/video/noxdrift-trailer.mp4", "poster": "assets/posters/noxdrift-trailer.jpg", "title": { "en": "Trailer", "de": "Trailer" }, "duration": "1:12" },
+        { "src": "assets/video/noxdrift-gameplay.mp4", "poster": "assets/posters/noxdrift-gameplay.jpg", "title": { "en": "Gameplay", "de": "Gameplay" }, "duration": "2:30" }
       ],
       "doc": { "file": "assets/docs/noxdrift.pdf", "pages": 12 },
       "game": { "url": "https://xkeaton.itch.io/noxdrift", "label": { "en": "Play on itch.io", "de": "Auf itch.io spielen" } }
@@ -117,14 +117,14 @@
       "title": "Paws and Leaves",
       "subtitle": "Living Woods",
       "meta": [
-        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Environment art, vegetation, shaders, character animation", "de": "Environment Art, Vegetation, Shader, Character-Animation" } },
+        { "label": { "en": "Role", "de": "Rolle" }, "value": { "en": "Environment art, vegetation, shaders, character art and animation", "de": "Environment Art, Vegetation, Shader, Character Art und Animation" } },
         { "label": { "en": "Context", "de": "Kontext" }, "value": { "en": "Compulsory internship and part-time role at grownarts", "de": "Pflichtpraktikum und Teilzeitstelle bei grownarts" } },
         { "label": { "en": "Engine", "de": "Engine" }, "value": { "en": "Unity", "de": "Unity" } },
         { "label": { "en": "Year", "de": "Jahr" }, "value": { "en": "2022–2023", "de": "2022–2023" } }
       ],
       "summary": {
-        "en": "A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas. In my part-time role I also modelled, textured, rigged and animated the animals of the forest — the fox the story is built around, and the smaller wildlife around it.",
-        "de": "Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit — dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas. In meiner Teilzeitstelle habe ich außerdem die Tiere des Waldes modelliert, texturiert, geriggt und animiert — den Fuchs, um den die Geschichte gebaut ist, und die kleineren Tiere darum herum."
+        "en": "A forest that has to carry an entire narrative game through four seasons and a ghost version. I modelled the trees with hand-made LODs and billboards, then wrote the shader system that recolours, strips and snow-covers every asset as the season changes, plus a custom terrain shader with triplanar projection and a season-swapped texture atlas. In my part-time role I also did the character art and animation for the animals of the forest: the fox the story is built around, and the smaller wildlife around it.",
+        "de": "Ein Wald, der ein komplettes narratives Spiel durch vier Jahreszeiten und eine Geisterversion tragen muss. Ich habe die Bäume mit handgebauten LODs und Billboards modelliert und dann das Shadersystem geschrieben, das mit dem Wechsel der Jahreszeit jedes Asset umfärbt, entlaubt und beschneit, dazu ein eigener Terrain-Shader mit triplanarer Projektion und jahreszeitabhängig getauschtem Texturatlas. In meiner Teilzeitstelle habe ich außerdem Character Art und Animation für die Tiere des Waldes gemacht: den Fuchs, um den die Geschichte gebaut ist, und die kleineren Tiere darum herum."
       },
       "videos": [
         { "src": "assets/video/paws-seasons.mp4", "poster": "assets/posters/paws-and-leaves.jpg", "title": { "en": "Seasons", "de": "Jahreszeiten" }, "duration": "1:21" },
@@ -136,6 +136,11 @@
 
   "background": {
     "entries": [
+      {
+        "period": "2026",
+        "title": { "en": "Master's degree, Animation & Game", "de": "Masterstudium, Animation & Game" },
+        "detail": { "en": "Started in October 2026 at Hochschule Darmstadt.", "de": "Begonnen im Oktober 2026 an der Hochschule Darmstadt." }
+      },
       {
         "period": "2026",
         "title": { "en": "Professional chef, Hotel Jagdschloss Kranichstein", "de": "Koch, Hotel Jagdschloss Kranichstein" },
@@ -163,8 +168,8 @@
       }
     ],
     "tools": {
-      "label": { "en": "Tools", "de": "Werkzeuge" },
-      "items": ["Blender", "Substance Painter", "ZBrush", "Unreal Engine 5", "Unity", "Amplify Shader Editor", "Affinity Suite", "Photoshop", "Jira"]
+      "label": { "en": "Tools I use in my workflows", "de": "Tools, mit denen ich arbeite" },
+      "items": ["Blender", "Substance Painter", "ZBrush", "Unreal Engine 5", "Unity", "Godot", "Amplify Shader Editor", "Affinity Suite", "Photoshop", "Miro", "Discord", "Jira"]
     }
   },
 
