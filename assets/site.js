@@ -59,7 +59,7 @@
   var dialog = document.getElementById('doc');
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
-  var frame = document.getElementById('doc-frame');
+  var pagesEl = document.getElementById('doc-pages');
   var titleEl = document.getElementById('doc-title');
   var metaEl = document.getElementById('doc-meta');
   var downloadEl = document.getElementById('doc-download');
@@ -79,27 +79,55 @@
       openDoc = {
         title: button.dataset.title,
         file: button.dataset.file,
+        slug: button.dataset.slug,
         pages: parseInt(button.dataset.pages, 10) || 1,
         size: button.dataset.size
       };
       titleEl.textContent = openDoc.title;
       downloadEl.href = openDoc.file;
       renderDocMeta();
-      frame.src = openDoc.file + '#view=FitH&navpanes=0';
+      renderPages();
       dialog.showModal();
     });
   });
+
+  // The pages are images, so the panel always fits the screen instead of
+  // depending on how each browser's PDF viewer decides to zoom.
+  function renderPages() {
+    var images = [];
+    for (var i = 1; i <= openDoc.pages; i++) {
+      var img = document.createElement('img');
+      img.src = 'assets/docs/pages/' + openDoc.slug + '/' + i + '.jpg';
+      img.alt = '';
+      img.decoding = 'async';
+      img.width = 992;
+      img.height = 1403;
+      if (i > 2) img.loading = 'lazy';
+      images.push(img);
+    }
+    pagesEl.replaceChildren.apply(pagesEl, images);
+    pagesEl.scrollTop = 0;
+    pagesEl.setAttribute('aria-label', openDoc.title + ', ' + openDoc.pages + ' pages');
+  }
 
   document.getElementById('doc-close').addEventListener('click', function () {
     dialog.close();
   });
 
+  // Close only when the press started on the backdrop. A plain `click` check
+  // is not enough: the click that opens the dialog can land on the backdrop
+  // and close it again in the same gesture.
+  var pressOnBackdrop = false;
+  dialog.addEventListener('pointerdown', function (event) {
+    pressOnBackdrop = event.target === dialog;
+  });
   dialog.addEventListener('click', function (event) {
-    if (event.target === dialog) dialog.close();
+    if (pressOnBackdrop && event.target === dialog) dialog.close();
+    pressOnBackdrop = false;
   });
 
   dialog.addEventListener('close', function () {
-    frame.src = 'about:blank';
+    pagesEl.replaceChildren();
     openDoc = null;
   });
 })();

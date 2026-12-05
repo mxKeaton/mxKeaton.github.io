@@ -19,6 +19,7 @@ assets/site.css       the whole design
 assets/site.js        language toggle, video tabs, documentation overlay
 assets/video/*.mp4    the reels, self-hosted (342 MB total)
 assets/docs/*.pdf     compressed project documentation (2–4 MB each)
+assets/docs/pages/    the same pages as images, used by the overlay
 assets/posters/*.jpg  1440 px stills used as video posters
 assets/itch/*.jpg     gameplay stills for the two other itch.io games
 assets/fonts/*.woff2  Newsreader and Public Sans, self-hosted
@@ -82,6 +83,7 @@ scripts/media.sh ../
 - **Two trailers** only exist on YouTube; the script pulls them from the channel with
   `yt-dlp`. Three posters are the title cards from YouTube, seven are frames from the reels.
 - **itch.io stills** are pulled from the two store pages.
+- **Documentation pages** are rendered at 120 dpi with `pdftoppm`, about 200 KB per page.
 
 Videos are served from this repository, not embedded from anywhere. Nothing on the page
 contacts a third party — not even a font CDN.
@@ -103,8 +105,8 @@ site is served from the domain root. Any static host works — all paths are rel
 
 ## Notes
 
-- The documentation button opens a page-sized panel (not full screen) with the browser's own
-  PDF viewer inside it, scrollable and closable with `Esc`, the Close button or a click on
-  the backdrop. On iOS Safari that viewer does not scroll inside a frame; the `Download PDF`
-  link in the panel header is the fallback on every platform.
+- The documentation button opens a page-sized panel (not full screen) showing the pages as
+  images so they always fit the screen instead of depending on how each browser's PDF viewer
+  decides to zoom. It is scrollable and closes with `Esc`, the Close button or a click on the
+  backdrop. The `Download PDF` link in the header is there for text selection and search.
 - `impressum.html` needs a street and house number to be complete under §5 DDG.

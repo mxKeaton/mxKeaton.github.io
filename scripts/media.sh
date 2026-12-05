@@ -18,7 +18,7 @@ ITCH="$ROOT/assets/itch"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-for bin in ffmpeg gs yt-dlp curl; do
+for bin in ffmpeg gs pdftoppm yt-dlp curl; do
   command -v "$bin" >/dev/null || { echo "missing: $bin" >&2; exit 1; }
 done
 
@@ -41,6 +41,24 @@ pdf 3143726_Melcher_DryadProjectDocumentation.pdf dryad
 pdf 3143726_Melcher_DynamismAndSynesthesiaProjectDocumentation.pdf dynamism
 pdf 3143726_Melcher_NoxdriftProjectDocumentation.pdf noxdrift
 pdf 3143726_Melcher_PawsAndLeavesProjectDocumentation.pdf paws-and-leaves
+
+# --- Documentation page images ----------------------------------------------
+# The overlay shows pages as images, so they always fit the screen.
+pages() { # slug pdf-name
+  local out="$DOCS/pages/$1" i=0
+  rm -rf "$out"; mkdir -p "$out"
+  pdftoppm -r 120 -jpeg -jpegopt quality=80 "$MASTERS/$2" "$out/p"
+  for f in $(ls "$out"/p-*.jpg | sort); do
+    i=$((i + 1)); mv "$f" "$out/$i.jpg"
+  done
+  printf 'pages %-26s %s pages, %s\n' "$1" "$i" "$(du -sh "$out" | cut -f1)"
+}
+
+pages belong         3143726_Melcher_BelongProjectDocumentation.pdf
+pages dryad          3143726_Melcher_DryadProjectDocumentation.pdf
+pages dynamism       3143726_Melcher_DynamismAndSynesthesiaProjectDocumentation.pdf
+pages noxdrift       3143726_Melcher_NoxdriftProjectDocumentation.pdf
+pages paws-and-leaves 3143726_Melcher_PawsAndLeavesProjectDocumentation.pdf
 
 # --- Videos ------------------------------------------------------------------
 # H.264 with a bitrate cap, so every file stays well under GitHub's 100 MB

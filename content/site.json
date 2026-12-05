@@ -135,6 +135,7 @@
   ],
 
   "background": {
+    "label": { "en": "CV", "de": "Lebenslauf" },
     "entries": [
       {
         "period": "2026",

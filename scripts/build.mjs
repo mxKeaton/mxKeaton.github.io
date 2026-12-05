@@ -99,7 +99,7 @@ ${meta.map((m) => `          <div><dt>${t(m.label)}</dt><dd>${t(m.value)}</dd></
         <p class="summary">${t(summary)}</p>
 
         <div class="actions">
-          <button type="button" class="btn doc-button" data-file="${esc(doc.file)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
+          <button type="button" class="btn doc-button" data-file="${esc(doc.file)}" data-slug="${esc(id)}" data-pages="${esc(pages)}" data-size="${esc(size || '')}" data-title="${esc(title)}">
             ${t({ en: 'Documentation', de: 'Dokumentation' })}<span class="note">${esc(pages)} <span data-en>pages</span><span data-de>Seiten</span> · PDF${size ? ` · ${esc(size)}` : ''}</span>
           </button>${gameLink}
         </div>
@@ -161,11 +161,12 @@ ${otherGames.map(otherGame).join('\n')}
   </section>
 
   <section class="background">
+    <h2 class="meta-title">${t(background.label)}</h2>
 ${background.entries.map(backgroundRow).join('\n')}
   </section>
 
   <section class="tools">
-    <h2 class="tools-title">${t(background.tools.label)}</h2>
+    <h2 class="meta-title">${t(background.tools.label)}</h2>
     <ul class="tools-list">
 ${background.tools.items.map((i) => `      <li>${esc(i)}</li>`).join('\n')}
     </ul>
@@ -190,7 +191,7 @@ ${background.tools.items.map((i) => `      <li>${esc(i)}</li>`).join('\n')}
       <button type="button" class="doc-close" id="doc-close">Close</button>
     </div>
   </div>
-  <div class="doc-frame"><iframe id="doc-frame" title="Project documentation" src="about:blank"></iframe></div>
+  <div class="doc-pages" id="doc-pages" tabindex="0"></div>
 </dialog>
 
 <script src="assets/site.js" defer></script>
