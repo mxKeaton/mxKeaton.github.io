@@ -1,0 +1,8 @@
+# masters stay outside the repository
+*.mp4
+3143726_*
+Melcher_Denis*
+
+# local noise
+.DS_Store
+node_modules/
